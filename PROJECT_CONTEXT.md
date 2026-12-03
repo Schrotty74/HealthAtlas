@@ -1,6 +1,6 @@
 # HealthAtlas – Projektkontext
 
-Stand: 21. September 2026 · Arbeitsbranch: `dev`
+Stand: 3. Dezember 2026 · Arbeitsbranch: `dev`
 
 HealthAtlas ist eine native macOS-App zur lokalen Darstellung eines bewusst
 ausgewählten Apple-Health-Exports. Sie startet ohne Daten, verarbeitet nur eine
@@ -15,7 +15,7 @@ Die allgemeinen Arbeits-, Git-, Veröffentlichungs- und Repository-Datenschutzre
 
 ## Aktueller Stand
 
-- Die aktuelle öffentliche Final-Version ist `Final 2.0.0` mit technischem Tag `v2.0.0`, ZIP, DMG und SHA-256-Dateien. Sie enthält den bytebasierten Fortschrittsbalken beim direkten XML- und ZIP-Import ohne Restzeitschätzung. Bei ZIP-Dateien dient ausschließlich die unkomprimierte Größe von `Export.xml` als Prozentbasis. Die Streaming-Parserdiagnose verfolgt Zeile und Spalte inkrementell, damit Importe mit vielen Records keine Position für jeden Record erneut berechnen. Die bisherige Streaming-Importprüfung für gültige Apple-Health-Varianten bleibt enthalten, darunter UTF-8-BOM, XML-Kopf, interne `DOCTYPE`, Kommentare, CDATA, unbekannte Erweiterungselemente und Records mit untergeordnetem Inhalt. Fehlgeformte XML-Strukturen bleiben abgewiesen; die kopierbare, datensparsame Diagnose enthält bei Stream-Parserfehlern zusätzlich Zeile und Spalte. Die aktuelle öffentliche Vorabversion ist `Beta 1.6.0` mit technischem Tag `v1.6.0-beta`. Das zusätzliche Theme Schwarz & Weiß, dessen native neutrale Flächen der hellen oder dunklen macOS-Darstellung folgen, verlässliche Theme-Wechsel, lesbare Kontraste und dezente Kartenanimationen für Clear Glass und Schwarz & Weiß bleiben enthalten.
+- Die aktuelle öffentliche Final-Version ist `Final 2.0.0` mit technischem Tag `v2.0.0`, ZIP, DMG und SHA-256-Dateien. Sie enthält den bytebasierten Fortschrittsbalken beim direkten XML- und ZIP-Import ohne Restzeitschätzung. Bei ZIP-Dateien dient ausschließlich die unkomprimierte Größe von `Export.xml` als Prozentbasis. Die Streaming-Parserdiagnose verfolgt Zeile und Spalte inkrementell, damit Importe mit vielen Records keine Position für jeden Record erneut berechnen. Die bisherige Streaming-Importprüfung für gültige Apple-Health-Varianten bleibt enthalten, darunter UTF-8-BOM, XML-Kopf, interne `DOCTYPE`, Kommentare, CDATA, unbekannte Erweiterungselemente und Records mit untergeordnetem Inhalt. Fehlgeformte XML-Strukturen bleiben abgewiesen; die kopierbare, datensparsame Diagnose enthält bei Stream-Parserfehlern zusätzlich Zeile und Spalte. Die aktuelle öffentliche Vorabversion ist `Beta 2.1.0` mit technischem Tag `v2.1.0-beta`. Das zusätzliche Theme Schwarz & Weiß, dessen native neutrale Flächen der hellen oder dunklen macOS-Darstellung folgen, verlässliche Theme-Wechsel, lesbare Kontraste und dezente Kartenanimationen für Clear Glass und Schwarz & Weiß bleiben enthalten.
 - `dev` bleibt ohne Remote-Branch. Vor weiterer Arbeit zuerst `git status` und den Vergleich mit `beta` prüfen; eine weitere Beta entsteht erst aus neuen, ausdrücklich beauftragten Änderungen.
 - Der lokale Dev-Build nutzt zusätzlich den geprüften Optimierungsstand: Karten teilen sich einen Animationstakt, nicht sichtbare Hintergrundanimationen pausieren, wiederholt benötigte Datentypnamen und Quellen-Normalisierungen werden zwischengespeichert. Die Scrollleiste erscheint nur bei tatsächlichem vertikalem Überlauf.
 - Die App bietet lokale Importansicht, Quellen-Auswahl mit Datentyp-Suche, Übersichten mit separat auswählbarem gemeinsamen Verlauf, Verläufe für 7T, 15T, 30T, 3M, 6M und 1J, beschreibende Einblicke, Zeitraumvergleiche, anklickbare Datenkalendertage für 7T, 15T, 4W, 3M, 6M und 1J mit lokalem Wert, Musterkarte, Vollbild-Fokus, konfigurierbare Karten und Kartensortierung.
@@ -27,6 +27,37 @@ Die allgemeinen Arbeits-, Git-, Veröffentlichungs- und Repository-Datenschutzre
 - Die App verwendet eine native Menüleiste für Import, PDF-Export, Ansicht und Fenstersteuerung; die Sidebar lässt sich über einen App-Button und das View-Menü ein- und ausblenden. Die aktive Sidebar-Auswahl verwendet die Cyan-Akzentfarbe statt Gelb. Im Design-Studio, der Übersicht sowie für Handbuch öffnen, Import ersetzen und Alle lokalen Daten löschen gelten einheitliche Höhe und Schrift; der Löschbutton verwendet zusätzlich den nativen roten Hintergrund bei unveränderter Form. Der PDF-Export ist ohne importierte Daten deaktiviert.
 - In Quellen bleiben Kategorie und Suche direkt sichtbar. „Anzeigen & anpinnen“ bündelt Alle anzeigen, Keine anzeigen sowie die ausdrücklich benannten Ziele für Pin.
 - Eigene interaktive Diagramm- und Kartenansichten sind als AppKit-Accessibility-Controls erreichbar; die bestehenden Themes bleiben unverändert.
+
+### Änderungen in Beta 2.1.0 zu #16, #17 und #18
+
+- Der frische Clone wurde mit dem Bootstrap-Skript aus `origin/main` auf dem lokalen Branch `dev` eingerichtet. Der bestätigte Stand liegt im lokalen Arbeitsbaum.
+- Prozentbrüche aus Apple Health werden vor der Aggregation in Prozentpunkte umgerechnet. Kategoriedaten erscheinen als Einträge. Bei Menstruationsblutung zeigt die Tagesansicht auch die aufgezeichnete Kategorie. Die Quellenliste zeigt die Originalkennung im Tooltip und weist auf Werte hin, die sich wegen widersprüchlicher Einheiten oder ungültiger Zahlen nicht zusammenfassen lassen.
+- In den Verläufen stehen Kalenderjahre und der gesamte Datenzeitraum zur Auswahl. Jahresansichten belassen einzelne Tage im Diagramm. In längeren Zeitreihen zeichnet die App eine begrenzte Anzahl von Punkten mit den jeweiligen Extremwerten. Zeitraumstatistiken berücksichtigen alle Tage des gewählten Ausschnitts.
+- Die Dialoge für die Verlaufsauswahl und die PDF-Konfiguration verwenden native Checkboxfarben. Das Import-Fortschrittspanel übernimmt in Schwarz & Weiß die Systemfarben für Titel, Prozentanzeige und Hinweise. Kalenderdetails nutzen das native Popover-Material.
+- Der frühere Discord-Link in der Seitenleiste ist durch ein Haus-Symbol für das Portfolio von Schrotty74 ersetzt. Das GitHub- und das Haus-Symbol nutzen in Schwarz & Weiß die zur Kachel passende Systemfarbe. Beide wurden im laufenden Dev-Build in der hellen und dunklen macOS-Darstellung geprüft. Unter Midnight Glass blieb die farbige Gestaltung der Link-Kacheln erhalten.
+- Der Dev-Build aus dem frischen Clone und der Build mit den lokalen Änderungen wurden mit Xcode 27.2 erstellt. Die Swift-Tests prüfen 194 Datentypen der synthetischen Demo und enthalten die bisherigen Regressionen für ZIP, XML-Struktur, Überlappungen und Dateigröße. Ein zusätzlicher Test importierte 220.000 synthetische Messungen über 11.000 Tage in 3,58 Sekunden. Der separate 500-MiB-Test für XML und ZIP lief ebenfalls durch.
+- Die veröffentlichten PDF-Handbücher beschreiben weiterhin die bisherige Final-Version. Ihre Hinweise zu den Verläufen und den neuen Auswahlmöglichkeiten sind bei der nächsten ausdrücklich beauftragten Aktualisierung der Handbücher abzugleichen.
+
+### Visuelle Dialogprüfung zu #16
+
+Die Dev-App lief mit getrennten Testeinstellungen und synthetischen Exporten. Die helle und die dunkle macOS-Darstellung wurden für den jeweiligen Teststart übergeben. Native Dialoge wurden bei Bedarf einzeln als Fenster aufgenommen.
+
+| Dialog oder Ansicht | Visuell geprüfte Darstellung |
+| --- | --- |
+| Datei öffnen, auch zum Ersetzen des Imports | Native Dateiauswahl in einem temporären Probeordner unter Schwarz & Weiß, Aqua |
+| Importfortschritt | Großimport mit 500.000 synthetischen Datensätzen. Nach der Farbkorrektur waren Titel, Prozentangabe, Hinweise und Abbrechen unter Schwarz & Weiß in Aqua und Dark Aqua lesbar. Unter Midnight Glass in Aqua war das Panel ebenfalls lesbar. Ein Klick auf Abbrechen führte beim Erstimport zurück zur leeren Importansicht. |
+| Importerfolg | Erfolgskarte unter Schwarz & Weiß, Aqua |
+| Importfehler | Ungültiges XML, Warntext und beide Schaltflächen unter Schwarz & Weiß, Aqua |
+| Gemeinsamer Verlauf und Auswahlwarnung | Checkboxen und Schaltflächen unter Schwarz & Weiß in Aqua und Dark Aqua. Warnung nach leerer Auswahl in Aqua. |
+| PDF-Konfiguration | Zeitraum, Theme, Datentypen und Schaltflächen unter Schwarz & Weiß in Aqua und Dark Aqua |
+| PDF speichern und Erfolgsmeldung | Nativer Speicherdialog und Abschlussmeldung unter Schwarz & Weiß, Aqua. Text der erzeugten Probe-PDF auf Körperfett und Menstruationsblutung geprüft. |
+| PDF-Schreibfehler | Schreibfehler durch ein Dateigrößenlimit für den Testprozess ausgelöst. Fehlermeldung unter Schwarz & Weiß und Midnight Glass, jeweils Aqua. |
+| Lokale Daten löschen | Bestätigung unter Schwarz & Weiß, Dark Aqua geöffnet und abgebrochen |
+| Fokusansicht und Kalenderdetails | Fokusansicht und Werte im Kalender-Popover unter Schwarz & Weiß, Aqua |
+| Über HealthAtlas | Nativer About-Dialog unter Schwarz & Weiß, Aqua |
+| Design-Studio | Schwarz & Weiß und Wechsel zu Clear Glass, Midnight Glass, Aurora und Warmpaper in Aqua |
+
+Die Ausschnitte des Fortschrittspanels liegen im ignorierten Ordner `dist/local-test/Pruefnachweise/`. Die Erfolgsmeldung bei aktivierter macOS-Einstellung „Bewegung reduzieren“ wurde nicht separat geöffnet. Für den älteren Meldungszweig „Datei lokal geprüft“ gibt es im aktuellen Import keinen Aufruf. Die visuelle Prüfung deckt die in der Tabelle genannten Kombinationen ab.
 
 ## Architektur
 
@@ -54,7 +85,7 @@ Die allgemeinen Arbeits-, Git-, Veröffentlichungs- und Repository-Datenschutzre
 | Branch | Zweck | Grenze |
 | --- | --- | --- |
 | `dev` | ausschließlich lokale Arbeitslinie | wird nicht nach GitHub gepusht; Änderungen erst nach ausdrücklichem Beta-Auftrag übernehmen |
-| `beta` | öffentliche Vorabversion auf GitHub | enthält die veröffentlichte Vorabversion `Beta 1.6.0` |
+| `beta` | öffentliche Vorabversion auf GitHub | enthält die veröffentlichte Vorabversion `Beta 2.1.0` |
 | `main` | Final-Linie auf GitHub | enthält die ausdrücklich freigegebene Final-Version `Final 2.0.0` |
 
 Die Branches haben unterschiedliche Historien und Dokumentationsstände. Dateien nicht allein zur Vereinheitlichung zwischen Branches kopieren oder zusammenführen. Die ausführlichen Funktionsübersichten `FEATURES.md` und `FEATURES.de.md` werden jedoch auf `dev`, `beta` und `main` gepflegt. Sie ergänzen README und Projektkontext, ersetzen aber keine Branch- oder Release-Regeln.

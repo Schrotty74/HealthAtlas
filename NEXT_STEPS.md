@@ -1,10 +1,10 @@
 # HealthAtlas – Nächste Schritte
 
-Stand: 21. September 2026 · Bezug: öffentliche Final-Version `v2.0.0`
+Stand: 3. Dezember 2026 · Bezug: öffentliche Final-Version `v2.0.0`
 
 ## Bestätigte offene Arbeit
 
-- Keine bestätigte offene Arbeit.
+- Bei der nächsten Aktualisierung der PDF-Handbücher die Auswahl von Kalenderjahren und des gesamten Zeitraums in beiden Sprachen ergänzen. Die öffentliche Final-Version verwendet weiterhin den bisherigen Funktionsstand.
 
 ## Pflege
 

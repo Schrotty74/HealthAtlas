@@ -10,7 +10,7 @@ Die App startet leer, importiert ausschließlich eine vom Nutzer gewählte Datei
 - Quellen nach Kategorie oder Suche durchsuchen. Das Menü **Anzeigen & anpinnen** zeigt oder verbirgt alle Typen und legt fest, ob Pin für Übersicht, Verläufe oder Einblicke gilt.
 - 4, 8 oder 12 Übersichtskacheln, ihre Dichte und lokale Reihenfolge festlegen.
 - Ein bis vier Datentypen unabhängig für den gemeinsamen Gesundheitsverlauf auswählen.
-- Einen Wert über 7T, 15T, 30T, 3M, 6M und 1J verfolgen, mit anklickbaren Punkten und anklickbarem lokalem Kalender.
+- Einen Wert über 7T, 15T, 30T, 3M, 6M und 1J verfolgen. Punkte und Kalendertage lassen sich anklicken. In Beta 2.1.0 stehen auch Kalenderjahre und der gesamte Zeitraum zur Auswahl.
 - Den aktuellen Zeitraum mit dem unmittelbar vorherigen vergleichen und einen Wert in einer Vollbild-Fokusansicht öffnen.
 - Lokale Momentaufnahmen, Abdeckung und Erfassungsmuster ohne Diagnose oder Gesundheitsbewertung lesen.
 - Einen lokalen PDF-Bericht mit eigener Auswahl für Zeitraum, Datentypen und Theme exportieren.
@@ -115,7 +115,7 @@ Prüfsummen und Changelog unter `Backup/releases/beta/<version>/`.
 
 ## Projektstatus
 
-Bugfix 1.0.1 ist die aktuelle stabile Veröffentlichung. Er korrigiert die Beschneidung von Kartenhintergründen an abgerundeten Ecken. HealthAtlas bleibt ein lokales Visualisierungswerkzeug und bietet keine medizinische Integration, Diagnosen oder Behandlungsempfehlungen.
+Final 2.0.0 ist die stabile Veröffentlichung. Beta 2.1.0 ist als Vorabversion verfügbar. HealthAtlas bleibt ein lokales Visualisierungswerkzeug und bietet keine medizinische Integration, Diagnosen oder Behandlungsempfehlungen.
 
 ## Lizenz
 

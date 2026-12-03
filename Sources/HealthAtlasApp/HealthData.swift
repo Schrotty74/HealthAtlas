@@ -37,6 +37,15 @@ enum HealthDataCategory: String, CaseIterable {
 
     static func category(for identifier: String) -> HealthDataCategory {
         let value = identifier.lowercased()
+        switch value {
+        case "hkquantitytypeidentifierwalkingheartrateaverage": return .heart
+        case "hkquantitytypeidentifierbloodalcoholcontent", "hkquantitytypeidentifierwatertemperature": return .vitals
+        case "hkquantitytypeidentifierbasalbodytemperature", "hkcategorytypeidentifiersexualactivity",
+             "hkcategorytypeidentifierprogesteronetestresult", "hkcategorytypeidentifierbleedingaftermenopause": return .cycleTracking
+        case "hkquantitytypeidentifierwaistcircumference": return .body
+        case "hkquantitytypeidentifierenvironmentalsoundreduction": return .hearing
+        default: break
+        }
         if value.contains("dietary") || value.contains("food") || value.contains("water") || value.contains("alcohol") { return .nutrition }
         if value.contains("menstrual") || value.contains("pregnancy") || value.contains("cervical") || value.contains("ovulation") || value.contains("contraceptive") || value.contains("lactation") || value.contains("vaginal") || value.contains("breastpain") || value.contains("hotflashes") || value.contains("menopausal") || value.contains("intermenstrual") { return .cycleTracking }
         if value.contains("symptom") || value.contains("cramp") || value.contains("acne") || value.contains("appetite") || value.contains("bloating") || value.contains("chills") || value.contains("constipation") || value.contains("cough") || value.contains("diarrhea") || value.contains("dizziness") || value.contains("dryskin") || value.contains("fainting") || value.contains("fatigue") || value.contains("fever") || value.contains("ache") || value.contains("hairloss") || value.contains("headache") || value.contains("heartburn") || value.contains("lowerbackpain") || value.contains("nausea") || value.contains("nightsweats") || value.contains("pelvicpain") || value.contains("runnynose") || value.contains("sorethroat") || value.contains("vomiting") || value.contains("wheezing") { return .symptoms }
@@ -117,6 +126,7 @@ struct HealthDataTypeSummary: Equatable, Identifiable {
     let average: Double?
     let unit: String?
     let dailyValues: [HealthDailyValue]
+    var unaggregatedMeasurements = 0
 
     var id: String { identifier }
 
@@ -127,7 +137,7 @@ struct HealthDataTypeSummary: Equatable, Identifiable {
     var valueText: String {
         guard let average else { return recordCount.formatted() }
         let value: Double
-        if HealthDataAggregationRule.rule(for: identifier).usesTotalValue {
+        if HealthDataAggregationRule.rule(for: identifier).usesTotalValue || unit == "entries" {
             value = sum
         } else {
             value = average
@@ -141,7 +151,7 @@ struct HealthDataTypeSummary: Equatable, Identifiable {
 
     var latestValueText: String {
         guard let latest = dailyValues.last else { return valueText }
-        return formattedValue(displayValue(for: latest))
+        return formattedValue(for: latest)
     }
 
     var latestDetailText: String {
@@ -150,12 +160,34 @@ struct HealthDataTypeSummary: Equatable, Identifiable {
 
     func displayValue(for dailyValue: HealthDailyValue) -> Double {
         HealthDataAggregationRule.rule(for: identifier).usesTotalValue
-            ? dailyValue.sum : dailyValue.average
+            || unit == "entries" ? dailyValue.sum : dailyValue.average
     }
 
     func formattedValue(_ value: Double) -> String {
-        let formatted = value.formatted(.number.precision(.fractionLength(0...1)))
-        return unit.map { "\(formatted) \(localizedUnit($0))" } ?? formatted
+        formattedValue(value, language: .current)
+    }
+
+    func formattedValue(_ value: Double, language: AppLanguage) -> String {
+        guard value.isFinite else { return "—" }
+        let magnitude = abs(value)
+        let digits = magnitude > 0 && magnitude < 1 ? min(15, max(2, Int(ceil(-log10(magnitude))) + 1)) : 2
+        let locale = Locale(identifier: language == .german ? "de_DE" : "en_US")
+        let formatted = value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+        return unit.map { "\(formatted) \(localizedUnit($0, value: value, language: language))" } ?? formatted
+    }
+
+    func formattedValue(for dailyValue: HealthDailyValue) -> String {
+        let countOrValue = formattedValue(displayValue(for: dailyValue))
+        guard !dailyValue.categories.isEmpty else { return countOrValue }
+        return countOrValue + " · " + dailyValue.categories.sorted().map {
+            HealthDataTypeName.menstrualFlowValue($0, language: .current)
+        }.joined(separator: ", ")
+    }
+
+    func formattedValue(_ value: Double, on date: Date) -> String {
+        let index = index(ofFirstDayOnOrAfter: date)
+        guard index < dailyValues.endIndex, dailyValues[index].date == date else { return formattedValue(value) }
+        return formattedValue(for: dailyValues[index])
     }
 
     var preferredChartStyle: HealthChartStyle {
@@ -168,16 +200,90 @@ struct HealthDataTypeSummary: Equatable, Identifiable {
     func values(inLast days: Int, calendar: Calendar = .current) -> [HealthDailyValue] {
         guard days > 0, let latest = dailyValues.last?.date,
               let cutoff = calendar.date(byAdding: .day, value: -(days - 1), to: latest) else { return [] }
-        return dailyValues.filter { $0.date >= cutoff }
+        return Array(values(from: cutoff))
     }
 
-    private func localizedUnit(_ unit: String) -> String {
-        guard AppLanguage.current == .german else { return unit }
+    func values(from start: Date, until end: Date? = nil) -> ArraySlice<HealthDailyValue> {
+        let lower = index(ofFirstDayOnOrAfter: start)
+        let upper = end.map(index(ofFirstDayOnOrAfter:)) ?? dailyValues.endIndex
+        return dailyValues[lower..<max(lower, upper)]
+    }
+
+    private func index(ofFirstDayOnOrAfter date: Date) -> Int {
+        var low = dailyValues.startIndex
+        var high = dailyValues.endIndex
+        while low < high {
+            let middle = low + (high - low) / 2
+            if dailyValues[middle].date < date { low = middle + 1 }
+            else { high = middle }
+        }
+        return low
+    }
+
+    private func localizedUnit(_ unit: String, value: Double, language: AppLanguage) -> String {
+        if unit == "entries", abs(value) == 1 { return language.text(english: "entry", german: "Eintrag") }
+        guard language == .german else { return unit }
         return switch unit {
         case "count": "Anz."
         case "count/min": "Anz./min"
+        case "entries": "Einträge"
         default: unit
         }
+    }
+}
+
+enum HealthTrendPeriod: Equatable {
+    case recent(Int)
+    case year(Int)
+    case all
+
+    func days(in metric: HealthDataTypeSummary, calendar: Calendar = .current) -> ArraySlice<HealthDailyValue> {
+        switch self {
+        case .recent(let count):
+            guard let last = metric.dailyValues.last?.date,
+                  let start = calendar.date(byAdding: .day, value: 1 - count, to: last) else { return [] }
+            return metric.values(from: start)
+        case .year(let year):
+            guard let year = Self.yearInterval(year, calendar: calendar) else { return [] }
+            return metric.values(from: year.start, until: year.end)
+        case .all:
+            return metric.dailyValues[...]
+        }
+    }
+
+    static func yearInterval(_ year: Int, calendar: Calendar = .current) -> DateInterval? {
+        guard let start = calendar.date(from: DateComponents(year: year, month: 1, day: 1)),
+              let end = calendar.date(byAdding: .year, value: 1, to: start) else { return nil }
+        return DateInterval(start: start, end: end)
+    }
+
+    static func availableYears(in metrics: [HealthDataTypeSummary], calendar: Calendar = .current) -> [Int] {
+        var years: Set<Int> = []
+        for metric in metrics {
+            var nextDate = metric.dailyValues.first?.date
+            while let date = nextDate, let interval = calendar.dateInterval(of: .year, for: date) {
+                years.insert(calendar.component(.year, from: date))
+                nextDate = metric.values(from: interval.end).first?.date
+            }
+        }
+        return years.sorted(by: >)
+    }
+
+    static func chartDays(_ days: ArraySlice<HealthDailyValue>, metric: HealthDataTypeSummary) -> [HealthDailyValue] {
+        // Keep individual calendar years selectable and bound the work of
+        // repeated chart draws for longer histories. Retain each bin's extrema.
+        guard days.count > 400, let first = days.first, let last = days.last else { return Array(days) }
+        let binSize = (days.count - 2 + 198) / 199
+        var result = [first]
+        for start in stride(from: days.startIndex + 1, to: days.endIndex - 1, by: binSize) {
+            let bin = days[start..<min(start + binSize, days.endIndex - 1)]
+            guard let low = bin.min(by: { metric.displayValue(for: $0) < metric.displayValue(for: $1) }),
+                  let high = bin.max(by: { metric.displayValue(for: $0) < metric.displayValue(for: $1) }) else { continue }
+            if low.date == high.date { result.append(low) }
+            else { result.append(contentsOf: low.date < high.date ? [low, high] : [high, low]) }
+        }
+        result.append(last)
+        return result
     }
 }
 
@@ -216,6 +322,7 @@ struct HealthDailyValue: Equatable {
     let date: Date
     let sum: Double
     let average: Double
+    var categories: Set<String> = []
 }
 
 enum LocalImportResult: Equatable {
@@ -1080,20 +1187,35 @@ private enum AppleHealthTagStream {
 
 private enum HealthDataAggregationRule {
     case cumulativeInterval
+    case cumulativeSample
     case sleepInterval
     case sample
 
     static func rule(for identifier: String) -> Self {
-        let value = identifier.lowercased()
         if identifier == "HKCategoryTypeIdentifierSleepAnalysis" { return .sleepInterval }
-        if value.contains("stepcount") || value.contains("distance") || value.contains("activeenergyburned") || value.contains("basalenergyburned") || value.contains("flightsclimbed") || value.contains("pushcount") || value.contains("swimmingstrokecount") || value.contains("appleexercisetime") || value.contains("applemovetime") || value.contains("applestandtime") {
-            return .cumulativeInterval
+        if cumulativeIdentifiers.contains(identifier) { return .cumulativeInterval }
+        if identifier.hasPrefix("HKQuantityTypeIdentifierDietary") || cumulativeSampleIdentifiers.contains(identifier) {
+            return .cumulativeSample
         }
         return .sample
     }
 
+    // Interval values already covered by the source-overlap rule. A distance
+    // recorded during a six-minute walk test is a discrete measurement.
+    private static let cumulativeIdentifiers: Set<String> = Set([
+        "StepCount", "DistanceWalkingRunning", "DistanceCycling", "DistanceWheelchair",
+        "DistanceSwimming", "DistanceDownhillSnowSports", "DistanceCrossCountrySkiing",
+        "DistanceRowing", "DistancePaddleSports", "DistanceSkatingSports",
+        "ActiveEnergyBurned", "BasalEnergyBurned", "FlightsClimbed", "PushCount",
+        "SwimmingStrokeCount", "AppleExerciseTime", "AppleMoveTime", "AppleStandTime"
+    ].map { "HKQuantityTypeIdentifier" + $0 })
+
+    private static let cumulativeSampleIdentifiers: Set<String> = Set([
+        "InhalerUsage", "InsulinDelivery", "NumberOfTimesFallen", "NumberOfAlcoholicBeverages", "NikeFuel", "TimeInDaylight"
+    ].map { "HKQuantityTypeIdentifier" + $0 })
+
     var usesTotalValue: Bool {
-        self == .cumulativeInterval || self == .sleepInterval
+        self == .cumulativeInterval || self == .cumulativeSample || self == .sleepInterval
     }
 }
 
@@ -1144,6 +1266,55 @@ private struct RecordFingerprint: Hashable {
     }
 }
 
+private enum AppleHealthMeasurement {
+    private static let fractionTypes: Set<String> = Set([
+        "BodyFatPercentage", "OxygenSaturation", "AtrialFibrillationBurden", "BloodAlcoholContent",
+        "PeripheralPerfusionIndex", "AppleWalkingSteadiness", "WalkingAsymmetryPercentage",
+        "WalkingDoubleSupportPercentage"
+    ].map { "HKQuantityTypeIdentifier" + $0 })
+
+    // Standard metric and imperial variants of the same dimension. Keep the
+    // first export unit for display and convert subsequent compatible samples.
+    private static let units: [String: (dimension: String, factor: Double)] = [
+        "kg": ("mass", 1), "g": ("mass", 0.001), "mg": ("mass", 0.000001),
+        "mcg": ("mass", 0.000000001), "µg": ("mass", 0.000000001), "ug": ("mass", 0.000000001),
+        "lb": ("mass", 0.45359237), "oz": ("mass", 0.028349523125), "st": ("mass", 6.35029318),
+        "m": ("length", 1), "km": ("length", 1000), "cm": ("length", 0.01), "mm": ("length", 0.001),
+        "mi": ("length", 1609.344), "yd": ("length", 0.9144), "ft": ("length", 0.3048), "in": ("length", 0.0254),
+        "s": ("time", 1), "min": ("time", 60), "h": ("time", 3600), "ms": ("time", 0.001),
+        "L": ("volume", 1), "mL": ("volume", 0.001), "fl_oz_us": ("volume", 0.0295735295625),
+        "J": ("energy", 1), "kJ": ("energy", 1000), "kcal": ("energy", 4184),
+        "m/s": ("speed", 1), "km/h": ("speed", 1 / 3.6), "mi/h": ("speed", 0.44704),
+        "count/s": ("rate", 60), "count/min": ("rate", 1), "count/hr": ("rate", 1 / 60)
+    ]
+
+    static func parse(_ rawValue: String, unit: String?, identifier: String) -> (Double?, String?) {
+        guard let value = Double(rawValue), value.isFinite else { return (nil, unit) }
+        if identifier.hasPrefix("HKQuantityTypeIdentifier"),
+           unit == "%" || (unit == nil && fractionTypes.contains(identifier)) {
+            let percentage = value * 100
+            return (percentage.isFinite ? percentage : nil, "%")
+        }
+        return (value, unit)
+    }
+
+    static func convert(_ value: Double, from input: String?, to output: String?) -> Double? {
+        if input == output { return value }
+        switch (input, output) {
+        case ("degF", "degC"): return (value - 32) * 5 / 9
+        case ("degC", "degF"): return value * 9 / 5 + 32
+        case ("degC", "K"): return value + 273.15
+        case ("K", "degC"): return value - 273.15
+        case ("degF", "K"): return (value - 32) * 5 / 9 + 273.15
+        case ("K", "degF"): return (value - 273.15) * 9 / 5 + 32
+        default:
+            guard let input, let output, let source = units[input], let target = units[output],
+                  source.dimension == target.dimension else { return nil }
+            return value * (source.factor / target.factor)
+        }
+    }
+}
+
 private struct AppleHealthRecord {
     let elementName: String
     let identifier: String
@@ -1159,8 +1330,7 @@ private struct AppleHealthRecord {
         self.elementName = elementName
         identifier = attributes["type"] ?? elementName
         valueText = attributes["value"] ?? ""
-        numericValue = Double(valueText)
-        unit = attributes["unit"]
+        (numericValue, unit) = AppleHealthMeasurement.parse(valueText, unit: attributes["unit"], identifier: identifier)
         source = AppleHealthSource(attributes: attributes)
         startDate = AppleHealthDateParser.date(from: attributes["startDate"])
         endDate = AppleHealthDateParser.date(from: attributes["endDate"])
@@ -1169,6 +1339,7 @@ private struct AppleHealthRecord {
 
     var rule: HealthDataAggregationRule { HealthDataAggregationRule.rule(for: identifier) }
     var isAsleep: Bool { valueText.localizedCaseInsensitiveContains("asleep") }
+    var isCategory: Bool { identifier.hasPrefix("HKCategoryTypeIdentifier") }
 }
 
 private struct AggregationSlot: Hashable {
@@ -1474,6 +1645,8 @@ private final class HealthDataTypeAccumulator {
     var unit: String?
     private var seenRecords: Set<RecordFingerprint> = []
     private var dailyTotals: [Date: (sum: Double, count: Int)] = [:]
+    private var unaggregatedMeasurements = 0
+    private var menstrualFlowByDay: [Date: Set<String>] = [:]
     private var acceptedSleepBySlot: [AggregationSlot: TimeInterval] = [:]
 
     init(identifier: String) {
@@ -1503,6 +1676,10 @@ private final class HealthDataTypeAccumulator {
         sum += other.sum
         numericCount += other.numericCount
         if unit == nil { unit = other.unit }
+        unaggregatedMeasurements += other.unaggregatedMeasurements
+        for (day, categories) in other.menstrualFlowByDay {
+            menstrualFlowByDay[day, default: []].formUnion(categories)
+        }
         for (day, totals) in other.dailyTotals {
             let previous = dailyTotals[day] ?? (0, 0)
             dailyTotals[day] = (previous.sum + totals.sum, previous.count + totals.count)
@@ -1511,18 +1688,34 @@ private final class HealthDataTypeAccumulator {
 
     private func appendSample(record: AppleHealthRecord) {
         recordCount += 1
-        guard let value = record.numericValue else { return }
+        guard record.rule != .sleepInterval else { return }
+        if record.isCategory {
+            unit = "entries"
+            sum += 1
+            numericCount += 1
+            if let date = record.startDate {
+                appendDaily(value: 1, on: date)
+                if identifier == "HKCategoryTypeIdentifierMenstrualFlow", !record.valueText.isEmpty {
+                    menstrualFlowByDay[Calendar.current.startOfDay(for: date), default: []].insert(record.valueText)
+                }
+            }
+            return
+        }
+        guard let value = measurement(for: record) else { return }
         sum += value
         numericCount += 1
-        if unit == nil { unit = record.unit }
         if let date = record.startDate {
             appendDaily(value: value, on: date)
         }
     }
 
     private func appendCumulative(record: AppleHealthRecord, plan: HealthAggregationPlan) -> Bool {
-        guard let value = record.numericValue, let contributions = plan.contributions(for: record) else {
+        guard let contributions = plan.contributions(for: record) else {
             appendSample(record: record)
+            return true
+        }
+        guard let value = measurement(for: record) else {
+            recordCount += 1
             return true
         }
         var acceptedValue = 0.0
@@ -1535,8 +1728,20 @@ private final class HealthDataTypeAccumulator {
         recordCount += 1
         sum += acceptedValue
         numericCount += 1
-        if unit == nil { unit = record.unit }
         return true
+    }
+
+    private func measurement(for record: AppleHealthRecord) -> Double? {
+        guard let value = record.numericValue else {
+            if !record.valueText.isEmpty { unaggregatedMeasurements += 1 }
+            return nil
+        }
+        if numericCount == 0 { unit = record.unit }
+        guard let converted = AppleHealthMeasurement.convert(value, from: record.unit, to: unit), converted.isFinite else {
+            unaggregatedMeasurements += 1
+            return nil
+        }
+        return converted
     }
 
     private func appendSleep(record: AppleHealthRecord, plan: HealthAggregationPlan) -> Bool {
@@ -1578,8 +1783,9 @@ private final class HealthDataTypeAccumulator {
             average: numericCount == 0 ? nil : sum / Double(numericCount),
             unit: unit,
             dailyValues: dailyTotals.map { day, totals in
-                HealthDailyValue(date: day, sum: totals.sum, average: totals.sum / Double(totals.count))
-            }.sorted { $0.date < $1.date }
+                HealthDailyValue(date: day, sum: totals.sum, average: totals.sum / Double(totals.count), categories: menstrualFlowByDay[day] ?? [])
+            }.sorted { $0.date < $1.date },
+            unaggregatedMeasurements: unaggregatedMeasurements
         )
     }
 }
@@ -1643,6 +1849,7 @@ enum HealthDataTypeName {
         "HKCategoryTypeIdentifierSleepAnalysis": "Sleep Analysis", "HKQuantityTypeIdentifierActiveEnergyBurned": "Active Energy",
         "HKQuantityTypeIdentifierBasalEnergyBurned": "Resting Energy", "HKQuantityTypeIdentifierDistanceWalkingRunning": "Walking + Running Distance",
         "HKQuantityTypeIdentifierBodyMass": "Body Mass", "HKQuantityTypeIdentifierBodyMassIndex": "Body Mass Index",
+        "HKCategoryTypeIdentifierMenstrualFlow": "Menstrual Flow",
         "HKQuantityTypeIdentifierBodyFatPercentage": "Body Fat Percentage", "HKQuantityTypeIdentifierFlightsClimbed": "Flights Climbed",
         "HKQuantityTypeIdentifierDietaryWater": "Dietary Water", "HKQuantityTypeIdentifierBloodPressureSystolic": "Blood Pressure Systolic",
         "HKQuantityTypeIdentifierBloodPressureDiastolic": "Blood Pressure Diastolic", "Workout": "Workouts",
@@ -1654,11 +1861,26 @@ enum HealthDataTypeName {
         "HKCategoryTypeIdentifierSleepAnalysis": "Schlafanalyse", "HKQuantityTypeIdentifierActiveEnergyBurned": "Aktive Energie",
         "HKQuantityTypeIdentifierBasalEnergyBurned": "Ruheenergie", "HKQuantityTypeIdentifierDistanceWalkingRunning": "Geh- und Laufdistanz",
         "HKQuantityTypeIdentifierBodyMass": "Körpergewicht", "HKQuantityTypeIdentifierBodyMassIndex": "Body-Mass-Index",
+        "HKCategoryTypeIdentifierMenstrualFlow": "Menstruationsblutung",
         "HKQuantityTypeIdentifierBodyFatPercentage": "Körperfettanteil", "HKQuantityTypeIdentifierFlightsClimbed": "Gestiegene Stockwerke",
         "HKQuantityTypeIdentifierDietaryWater": "Getrunkenes Wasser", "HKQuantityTypeIdentifierBloodPressureSystolic": "Blutdruck systolisch",
         "HKQuantityTypeIdentifierBloodPressureDiastolic": "Blutdruck diastolisch", "Workout": "Trainings",
         "ActivitySummary": "Aktivitätsübersichten", "ClinicalRecord": "Klinische Datensätze"
     ]
+
+    static func menstrualFlowValue(_ value: String, language: AppLanguage) -> String {
+        let category = value.hasPrefix("HKCategoryValueMenstrualFlow")
+            ? String(value.dropFirst("HKCategoryValueMenstrualFlow".count))
+            : value
+        return switch category {
+        case "1", "Unspecified": language.text(english: "Unspecified", german: "Keine Angabe")
+        case "2", "Light": language.text(english: "Light", german: "Leicht")
+        case "3", "Medium": language.text(english: "Medium", german: "Mittel")
+        case "4", "Heavy": language.text(english: "Heavy", german: "Stark")
+        case "5", "None": language.text(english: "None", german: "Keine Blutung")
+        default: category
+        }
+    }
 
     static func displayName(for identifier: String, language: AppLanguage = .current) -> String {
         if let name = (language == .german ? Self.german : Self.english)[identifier] { return name }

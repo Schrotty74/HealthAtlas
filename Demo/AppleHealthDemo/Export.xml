@@ -185,6 +185,7 @@
   <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="HealthAtlas Demo" unit="ms" value="48" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="HealthAtlas Demo" unit="ms" value="46.6" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="HealthAtlas Demo" unit="ms" value="48.7" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierHeartRateVariabilityRMSSD" sourceName="HealthAtlas Demo (synthetic)" unit="ms" value="34.2" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="23.7" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="24.6" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="24" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
@@ -192,13 +193,13 @@
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="24.3" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="23.7" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeartRateRecoveryOneMinute" sourceName="HealthAtlas Demo" unit="count/min" value="24.6" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="97" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="96.9" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="97.05" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="96.95" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="97.1" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="97" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="96.9" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.97" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.969" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.9705" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.9695" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.971" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.97" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="HealthAtlas Demo" unit="%" value="0.969" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="HealthAtlas Demo" unit="count/min" value="15.15" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="HealthAtlas Demo" unit="count/min" value="14.85" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="HealthAtlas Demo" unit="count/min" value="15.3" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
@@ -227,13 +228,13 @@
   <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="HealthAtlas Demo" unit="mmHg" value="76.5" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="HealthAtlas Demo" unit="mmHg" value="75.5" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="HealthAtlas Demo" unit="mmHg" value="77" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.2" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.1" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.25" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.15" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.3" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.2" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="1.1" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.012" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.011" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.0125" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.0115" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.013" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.012" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" sourceName="HealthAtlas Demo" unit="%" value="0.011" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeight" sourceName="HealthAtlas Demo" unit="cm" value="176" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeight" sourceName="HealthAtlas Demo" unit="cm" value="176" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeight" sourceName="HealthAtlas Demo" unit="cm" value="176" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
@@ -248,13 +249,13 @@
   <Record type="HKQuantityTypeIdentifierBodyMassIndex" sourceName="HealthAtlas Demo" unit="count" value="22.68" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBodyMassIndex" sourceName="HealthAtlas Demo" unit="count" value="22.74" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBodyMassIndex" sourceName="HealthAtlas Demo" unit="count" value="22.7" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.34" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.43" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.37" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.46" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.4" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.34" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="18.43" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1834" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1843" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1837" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1846" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.184" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1834" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="HealthAtlas Demo" unit="%" value="0.1843" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierLeanBodyMass" sourceName="HealthAtlas Demo" unit="kg" value="57.15" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierLeanBodyMass" sourceName="HealthAtlas Demo" unit="kg" value="57.3" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierLeanBodyMass" sourceName="HealthAtlas Demo" unit="kg" value="57.2" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
@@ -332,13 +333,13 @@
   <Record type="HKQuantityTypeIdentifierBloodGlucose" sourceName="HealthAtlas Demo" unit="mg/dL" value="94" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBloodGlucose" sourceName="HealthAtlas Demo" unit="mg/dL" value="92" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierBloodGlucose" sourceName="HealthAtlas Demo" unit="mg/dL" value="95" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.4" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.2" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.5" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.3" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.6" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.4" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" unit="count" value="2.2" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.4" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.2" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.5" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.3" startDate="2026-07-04 12:00:00 +0200" endDate="2026-07-04 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.6" startDate="2026-07-05 12:00:00 +0200" endDate="2026-07-05 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.4" startDate="2026-07-06 12:00:00 +0200" endDate="2026-07-06 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUVExposure" sourceName="HealthAtlas Demo" value="2.2" startDate="2026-07-07 12:00:00 +0200" endDate="2026-07-07 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeadphoneAudioExposure" sourceName="HealthAtlas Demo" unit="dBASPL" value="68.4" startDate="2026-07-01 12:00:00 +0200" endDate="2026-07-01 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeadphoneAudioExposure" sourceName="HealthAtlas Demo" unit="dBASPL" value="67.6" startDate="2026-07-02 12:00:00 +0200" endDate="2026-07-02 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierHeadphoneAudioExposure" sourceName="HealthAtlas Demo" unit="dBASPL" value="68.8" startDate="2026-07-03 12:00:00 +0200" endDate="2026-07-03 12:01:00 +0200" />
@@ -432,7 +433,7 @@
   <Record type="HKCategoryTypeIdentifierLowerBackPain" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKCategoryTypeIdentifierMemoryLapse" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKCategoryTypeIdentifierMenopausalState" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKCategoryTypeIdentifierMenstrualFlow" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKCategoryTypeIdentifierMenstrualFlow" sourceName="HealthAtlas Demo (synthetic)" value="HKCategoryValueMenstrualFlowLight" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKCategoryTypeIdentifierMoodChanges" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKCategoryTypeIdentifierNausea" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKCategoryTypeIdentifierNightSweats" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
@@ -458,77 +459,77 @@
   <Correlation type="HKCorrelationTypeIdentifierBloodPressure" sourceName="HealthAtlas Demo (synthetic)" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Correlation type="HKCorrelationTypeIdentifierFood" sourceName="HealthAtlas Demo (synthetic)" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierAppleWalkingSteadiness" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBasalBodyTemperature" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierBloodAlcoholContent" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierCrossCountrySkiingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierCyclingCadence" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierCyclingFunctionalThresholdPower" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierCyclingPower" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierCyclingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryBiotin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryCalcium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryChloride" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryCholesterol" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryChromium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryCopper" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryFatMonounsaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryFatPolyunsaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryFatSaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryFolate" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryIodine" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryIron" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryMagnesium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryManganese" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryMolybdenum" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryNiacin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryPantothenicAcid" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryPhosphorus" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryPotassium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryRiboflavin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietarySelenium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietarySodium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryThiamin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminA" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminB12" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminB6" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminC" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminD" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminE" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryVitaminK" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDietaryZinc" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistanceCrossCountrySkiing" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistanceDownhillSnowSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistancePaddleSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistanceRowing" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistanceSkatingSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierDistanceWheelchair" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierElectrodermalActivity" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierEnvironmentalSoundReduction" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierEstimatedWorkoutEffortScore" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierForcedExpiratoryVolume1" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierForcedVitalCapacity" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierAppleWalkingSteadiness" sourceName="HealthAtlas Demo (synthetic)" value="0.91" unit="%" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBasalBodyTemperature" sourceName="HealthAtlas Demo (synthetic)" value="36.44" unit="degC" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierBloodAlcoholContent" sourceName="HealthAtlas Demo (synthetic)" value="0.00087" unit="%" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierCrossCountrySkiingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierCyclingCadence" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count/min" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierCyclingFunctionalThresholdPower" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="W" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierCyclingPower" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="W" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierCyclingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryBiotin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryCalcium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryChloride" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryCholesterol" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryChromium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryCopper" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryFatMonounsaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryFatPolyunsaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryFatSaturated" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryFolate" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryIodine" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryIron" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryMagnesium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryManganese" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryMolybdenum" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryNiacin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryPantothenicAcid" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryPhosphorus" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryPotassium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryRiboflavin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietarySelenium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietarySodium" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryThiamin" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminA" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminB12" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminB6" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminC" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminD" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminE" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryVitaminK" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDietaryZinc" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="g" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistanceCrossCountrySkiing" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistanceDownhillSnowSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistancePaddleSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistanceRowing" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistanceSkatingSports" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierDistanceWheelchair" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierElectrodermalActivity" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="S" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierEnvironmentalSoundReduction" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="dBASPL" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierEstimatedWorkoutEffortScore" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="appleEffortScore" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierForcedExpiratoryVolume1" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="L" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierForcedVitalCapacity" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="L" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierInhalerUsage" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierInsulinDelivery" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierInsulinDelivery" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="IU" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierNikeFuel" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierNumberOfAlcoholicBeverages" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierNumberOfTimesFallen" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierPaddleSportsSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierPeakExpiratoryFlowRate" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierPeripheralPerfusionIndex" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierPhysicalEffort" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierPaddleSportsSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierPeakExpiratoryFlowRate" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="L/min" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierPeripheralPerfusionIndex" sourceName="HealthAtlas Demo (synthetic)" value="0.025" unit="%" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierPhysicalEffort" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="kcal/(kg*hr)" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierPushCount" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierRowingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierRunningGroundContactTime" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierRunningStrideLength" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierRunningVerticalOscillation" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierStairAscentSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierStairDescentSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierRowingSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierRunningGroundContactTime" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="ms" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierRunningStrideLength" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierRunningVerticalOscillation" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="cm" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierStairAscentSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierStairDescentSpeed" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m/s" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
   <Record type="HKQuantityTypeIdentifierSwimmingStrokeCount" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierTimeInDaylight" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierUnderwaterDepth" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierWalkingAsymmetryPercentage" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierWalkingDoubleSupportPercentage" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierWaterTemperature" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
-  <Record type="HKQuantityTypeIdentifierWorkoutEffortScore" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="count" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierTimeInDaylight" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="min" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierUnderwaterDepth" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="m" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierWalkingAsymmetryPercentage" sourceName="HealthAtlas Demo (synthetic)" value="0.045" unit="%" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierWalkingDoubleSupportPercentage" sourceName="HealthAtlas Demo (synthetic)" value="0.236" unit="%" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierWaterTemperature" sourceName="HealthAtlas Demo (synthetic)" value="21.5" unit="degC" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
+  <Record type="HKQuantityTypeIdentifierWorkoutEffortScore" sourceName="HealthAtlas Demo (synthetic)" value="1" unit="appleEffortScore" startDate="2026-07-08 12:00:00 +0200" endDate="2026-07-08 12:01:00 +0200" />
 </HealthData>

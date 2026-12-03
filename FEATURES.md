@@ -33,7 +33,7 @@ This page describes the current HealthAtlas functions in detail.
 
 ## Trends and focus
 
-- Switch a selected metric between 7D, 15D, 30D, 3M, 6M and 1Y. Click a point for its value or hover it for the date, value and a compact local trend.
+- Switch a selected metric between 7D, 15D, 30D, 3M, 6M and 1Y. In Beta 2.1.0, the menu beside those options offers calendar years and **All dates**. For long histories, the chart shows a bounded set of points that includes local highs and lows. Select a year to inspect individual days.
 - View a factual comparison of the current period with the preceding one when enough local data is available.
 - Use the local activity calendar for 1 week, 15 days, 4 weeks, 3 months, 6 months or 1 year. Click a day to see its local date and value.
 - Trend notes report facts such as a local high value or the number of days with data; they do not rate health values.

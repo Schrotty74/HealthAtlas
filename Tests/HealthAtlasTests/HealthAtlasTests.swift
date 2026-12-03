@@ -11,9 +11,118 @@ struct HealthAtlasTests {
         let demoURL = projectRoot.appendingPathComponent("Demo/AppleHealthDemo/Export.xml")
         let summary = AppleHealthImporter.importXML(at: demoURL, fileName: "Export.xml")
 
-        #expect(summary?.recordCount == 518)
-        #expect(summary?.dataTypes.count == 193)
+        #expect(summary?.recordCount == 519)
+        #expect(summary?.dataTypes.count == 194)
         #expect(summary?.dataTypes.first(where: { $0.identifier == "HKQuantityTypeIdentifierBasalEnergyBurned" })?.dailyValues.count == 30)
+        let document = try XMLDocument(contentsOf: demoURL)
+        let root = try #require(document.rootElement())
+        var exportUnits: [String: String] = [:]
+        for record in root.elements(forName: "Record") {
+            guard let identifier = record.attribute(forName: "type")?.stringValue,
+                  let unit = record.attribute(forName: "unit")?.stringValue else { continue }
+            exportUnits[identifier] = unit
+        }
+        for metric in try #require(summary).dataTypes {
+            #expect(!metric.displayName.isEmpty, Comment(rawValue: metric.identifier))
+            #expect(!metric.valueText.isEmpty, Comment(rawValue: metric.identifier))
+            #expect(metric.unaggregatedMeasurements == 0, Comment(rawValue: metric.identifier))
+            #expect(metric.dailyValues.allSatisfy { metric.displayValue(for: $0).isFinite }, Comment(rawValue: metric.identifier))
+            if metric.identifier.hasPrefix("HKQuantityTypeIdentifier") {
+                #expect(metric.average != nil, Comment(rawValue: metric.identifier))
+                #expect(metric.unit == exportUnits[metric.identifier], Comment(rawValue: metric.identifier))
+            } else if metric.identifier.hasPrefix("HKCategoryTypeIdentifier"),
+                      metric.identifier != "HKCategoryTypeIdentifierSleepAnalysis" {
+                #expect(metric.unit == "entries", Comment(rawValue: metric.identifier))
+                #expect(metric.average == 1, Comment(rawValue: metric.identifier))
+            }
+        }
+    }
+
+    @Test func percentageMeasurementsUseExportFractionsAndLocalDecimalSeparators() throws {
+        let summary = importSummary(records: """
+        <Record type="HKQuantityTypeIdentifierBodyFatPercentage" unit="%" value="0.123" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierOxygenSaturation" unit="%" value="0.975" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierAtrialFibrillationBurden" unit="%" value="0.003" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierBloodAlcoholContent" value="0.00087" startDate="2024-02-29 12:00:00 +0000"/>
+        """)
+        let bodyFat = try #require(metric("HKQuantityTypeIdentifierBodyFatPercentage", in: summary))
+        #expect(bodyFat.dailyValues.first?.average == 12.3)
+        #expect(bodyFat.formattedValue(12.3, language: .german) == "12,3 %")
+        #expect(bodyFat.formattedValue(12.3, language: .english) == "12.3 %")
+        #expect(metric("HKQuantityTypeIdentifierOxygenSaturation", in: summary)?.average == 97.5)
+        #expect(metric("HKQuantityTypeIdentifierAtrialFibrillationBurden", in: summary)?.average == 0.3)
+        let alcohol = try #require(metric("HKQuantityTypeIdentifierBloodAlcoholContent", in: summary))
+        #expect(alcohol.formattedValue(try #require(alcohol.average), language: .german) == "0,087 %")
+    }
+
+    @Test func categoryCodesCountAsEntriesAndUnknownTypesRetainTheirIdentifierAndUnit() throws {
+        let summary = importSummary(records: """
+        <Record type="HKCategoryTypeIdentifierMenstrualFlow" value="HKCategoryValueMenstrualFlowLight" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKCategoryTypeIdentifierMenstrualFlow" unit="count" value="4" startDate="2024-02-29 13:00:00 +0000"/>
+        <Record type="HKCategoryTypeIdentifierFutureCategory" value="88" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierFutureDistance" unit="furlong" value="0.0042" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierHeartRate" unit="count/min" value="72" startDate="2024-02-29 12:00:00 +0000"/>
+        """)
+        let flow = try #require(metric("HKCategoryTypeIdentifierMenstrualFlow", in: summary))
+        let flowDay = try #require(flow.dailyValues.first)
+        #expect(flow.unit == "entries")
+        #expect(flow.formattedValue(1, language: .english) == "1 entry")
+        #expect(flow.displayValue(for: flowDay) == 2)
+        #expect(flowDay.categories == ["HKCategoryValueMenstrualFlowLight", "4"])
+        #expect(HealthDataTypeName.menstrualFlowValue("4", language: .german) == "Stark")
+        #expect(HealthDataTypeName.menstrualFlowValue("88", language: .german) == "88")
+        #expect(HealthDataCategory.category(for: flow.identifier) == .cycleTracking)
+        #expect(metric("HKCategoryTypeIdentifierFutureCategory", in: summary)?.dailyValues.first?.sum == 1)
+        let unknown = try #require(metric("HKQuantityTypeIdentifierFutureDistance", in: summary))
+        #expect(unknown.displayName == "Future Distance")
+        #expect(unknown.formattedValue(0.0042, language: .english) == "0.0042 furlong")
+        #expect(metric("HKQuantityTypeIdentifierHeartRate", in: summary)?.average == 72)
+    }
+
+    @Test func compatibleExportUnitsCombineAndIncompatibleOrNonFiniteValuesDoNot() throws {
+        let summary = importSummary(records: """
+        <Record type="HKQuantityTypeIdentifierBodyMass" unit="kg" value="70" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierBodyMass" unit="g" value="74000" startDate="2024-02-29 13:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierBodyMass" unit="cm" value="999" startDate="2024-02-29 14:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierBodyMass" unit="kg" value="NaN" startDate="2024-02-29 15:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierDietaryWater" unit="mL" value="250" startDate="2024-02-29 12:00:00 +0000"/>
+        <Record type="HKQuantityTypeIdentifierDietaryWater" unit="L" value="0.5" startDate="2024-02-29 13:00:00 +0000"/>
+        """)
+        let mass = try #require(metric("HKQuantityTypeIdentifierBodyMass", in: summary))
+        #expect(mass.unit == "kg")
+        #expect(mass.recordCount == 4)
+        #expect(mass.unaggregatedMeasurements == 2)
+        #expect(mass.dailyValues.first?.average == 72)
+        let water = try #require(metric("HKQuantityTypeIdentifierDietaryWater", in: summary))
+        #expect(water.displayValue(for: try #require(water.dailyValues.first)) == 750)
+    }
+
+    @Test func historicalTrendPeriodsKeepYearBoundariesAndBoundLargeCharts() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let start = try #require(calendar.date(from: DateComponents(year: 1995, month: 1, day: 1)))
+        let days = (0..<11_000).compactMap { offset -> HealthDailyValue? in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: start) else { return nil }
+            let value = offset == 1337 ? 400 : (offset == 1338 ? -100 : 10)
+            return HealthDailyValue(date: date, sum: Double(value), average: Double(value))
+        }
+        let metric = HealthDataTypeSummary(identifier: "synthetic", displayName: "Synthetic", recordCount: days.count, sum: 0, average: 0, unit: nil, dailyValues: days)
+        let all = HealthTrendPeriod.all.days(in: metric, calendar: calendar)
+        let oldYear = HealthTrendPeriod.year(2000).days(in: metric, calendar: calendar)
+        #expect(all.count == 11_000)
+        #expect(oldYear.count == 366)
+        #expect(oldYear.first?.date == calendar.date(from: DateComponents(year: 2000, month: 1, day: 1)))
+        #expect(oldYear.last?.date == calendar.date(from: DateComponents(year: 2000, month: 12, day: 31)))
+        #expect(HealthTrendPeriod.year(1980).days(in: metric, calendar: calendar).isEmpty)
+        #expect(HealthTrendPeriod.recent(365).days(in: metric, calendar: calendar).count == 365)
+        #expect(HealthTrendPeriod.availableYears(in: [metric], calendar: calendar).contains(2000))
+        let chart = HealthTrendPeriod.chartDays(all, metric: metric)
+        #expect(chart.count <= 400)
+        #expect(chart.first == days.first)
+        #expect(chart.last == days.last)
+        #expect(chart.contains(days[1337]))
+        #expect(chart.contains(days[1338]))
+        #expect(HealthTrendPeriod.chartDays(oldYear, metric: metric) == Array(oldYear))
     }
 
     @Test func appleHealthParserListsEveryRecognisedRecordType() {
@@ -690,6 +799,11 @@ struct HealthAtlasTests {
         #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierDietaryProtein") == .nutrition)
         #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierWalkingSpeed") == .mobility)
         #expect(HealthDataCategory.category(for: "HKCategoryTypeIdentifierHeadache") == .symptoms)
+        #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierWalkingHeartRateAverage") == .heart)
+        #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierWaistCircumference") == .body)
+        #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierBasalBodyTemperature") == .cycleTracking)
+        #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierWaterTemperature") == .vitals)
+        #expect(HealthDataCategory.category(for: "HKQuantityTypeIdentifierEnvironmentalSoundReduction") == .hearing)
     }
 
     @Test func chartStylesMatchTheLocalDataType() {

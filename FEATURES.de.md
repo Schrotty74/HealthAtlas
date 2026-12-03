@@ -33,7 +33,7 @@ Diese Seite beschreibt die aktuellen HealthAtlas-Funktionen ausführlich.
 
 ## Verläufe und Fokusansicht
 
-- Einen ausgewählten Wert zwischen 7T, 15T, 30T, 3M, 6M und 1J umschalten. Einen Punkt anklicken oder mit der Maus darüberfahren, um Datum, Wert und einen kompakten lokalen Trend zu sehen.
+- Einen ausgewählten Wert zwischen 7T, 15T, 30T, 3M, 6M und 1J umschalten. In Beta 2.1.0 stehen daneben Kalenderjahre und **Gesamter Zeitraum** zur Auswahl. Bei langen Verläufen zeigt das Diagramm weniger Punkte und behält die jeweiligen Höchst- und Tiefstwerte. Für einzelne Tage ein Kalenderjahr wählen.
 - Einen sachlichen Vergleich des aktuellen Zeitraums mit dem vorherigen ansehen, wenn genügend lokale Daten vorliegen.
 - Den lokalen Datenkalender für 1 Woche, 15 Tage, 4 Wochen, 3 Monate, 6 Monate oder 1 Jahr nutzen. Einen Tag anklicken, um sein lokales Datum und seinen Wert zu sehen.
 - Trend-Hinweise nennen Fakten wie einen lokalen Höchstwert oder die Anzahl der Tage mit Daten, ohne Gesundheitswerte zu bewerten.

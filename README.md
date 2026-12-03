@@ -12,7 +12,7 @@ It starts empty, imports only a file you choose, and turns selected health data 
 - Browse Sources by category or search. The **Show & pin** menu lets you show or hide all types and choose whether Pin applies to Overview, Trends or Insights.
 - Configure 4, 8 or 12 overview cards, their density and their local order.
 - Choose one to four data types independently for the shared health timeline.
-- Follow a selected metric across 7D, 15D, 30D, 3M, 6M and 1Y, with clickable points and a clickable local calendar.
+- Follow a selected metric across 7D, 15D, 30D, 3M, 6M and 1Y, with clickable points and a local calendar. Beta 2.1.0 also offers calendar years and **All dates**.
 - Compare the current period with the immediately preceding period and open a metric in a full-screen focus view.
 - Read local snapshots, coverage and recording patterns without diagnoses or health ratings.
 - Export a local PDF report with its own period, data-type and theme choices.
@@ -134,7 +134,7 @@ the changelog are written to `Backup/releases/beta/<version>/`.
 
 ## Project status
 
-Bugfix 1.0.1 is the current stable release. It corrects card background clipping at rounded corners. HealthAtlas remains a local visualisation tool and does not provide medical integration, diagnoses or treatment recommendations.
+Final 2.0.0 is the stable release. Beta 2.1.0 is available as a pre-release. HealthAtlas remains a local visualisation tool and does not provide medical integration, diagnoses or treatment recommendations.
 
 ## Repo activity
 

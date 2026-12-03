@@ -273,8 +273,26 @@ private struct SidebarLiquidGlassView: View {
             Spacer(minLength: 0)
 
             HStack(spacing: 10) {
-                CommunityLinkButton(imageName: "GitHubMark", backgroundColor: AppTheme.current.isNativeMonochrome ? Color(nsColor: .controlBackgroundColor) : .white, destination: "https://github.com/Schrotty74/HealthAtlas", label: "HealthAtlas on GitHub")
-                CommunityLinkButton(imageName: "DiscordMark", backgroundColor: AppTheme.current.isNativeMonochrome ? Color(nsColor: .controlBackgroundColor) : Color(red: 0.35, green: 0.40, blue: 0.95), destination: "https://discord.gg/RbsvqRCPQ", label: "HealthAtlas community on Discord")
+                SidebarLinkButton(
+                    backgroundColor: .white,
+                    foregroundColor: .black,
+                    destination: "https://github.com/Schrotty74/HealthAtlas",
+                    label: AppLanguage.current.text(english: "HealthAtlas on GitHub", german: "HealthAtlas auf GitHub")
+                ) {
+                    Image("GitHubMark")
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                }
+                SidebarLinkButton(
+                    backgroundColor: Color(red: 0.35, green: 0.40, blue: 0.95),
+                    foregroundColor: .white,
+                    destination: "https://schrotty74.github.io/Portfolio/",
+                    label: AppLanguage.current.text(english: "Schrotty74 homepage", german: "Homepage von Schrotty74")
+                ) {
+                    Image(systemName: "house.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                }
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 12)
@@ -293,23 +311,27 @@ private struct SidebarLiquidGlassView: View {
 }
 
 @available(macOS 26.0, *)
-private struct CommunityLinkButton: View {
-    let imageName: String
+private struct SidebarLinkButton<Icon: View>: View {
     let backgroundColor: Color
+    let foregroundColor: Color
     let destination: String
     let label: String
+    @ViewBuilder let icon: () -> Icon
 
     var body: some View {
+        let monochrome = AppTheme.current.isNativeMonochrome
         Button {
             guard let url = URL(string: destination) else { return }
             NSWorkspace.shared.open(url)
         } label: {
-            Image(imageName)
-                .resizable()
-                .scaledToFit()
+            icon()
+                .foregroundStyle(monochrome ? Color(nsColor: .labelColor) : foregroundColor)
                 .padding(7)
                 .frame(width: 30, height: 30)
-                .background(backgroundColor, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(
+                    monochrome ? Color(nsColor: .controlBackgroundColor) : backgroundColor,
+                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                )
         }
         .buttonStyle(.glass(.clear))
         .help(label)
@@ -493,7 +515,8 @@ private final class HealthWorkspaceViewController: NSViewController {
     private var selectedInsightTypeID: String?
     private var importTimestamp: Date?
     private let trendRangeOptions = [7, 15, 30, 90, 182, 365]
-    private var trendRangeDays = 30
+    private var trendPeriod = HealthTrendPeriod.recent(30)
+    private var trendYears: [Int] = []
     private var heatmapRangeDays: Int {
         get {
             let stored = BuildEnvironment.defaults.integer(forKey: "HealthAtlas.heatmapRangeDays")
@@ -850,34 +873,74 @@ private final class HealthWorkspaceViewController: NSViewController {
             body.addArrangedSubview(emptyImportState())
             return
         }
+        let language = AppLanguage.current
         let range = segmentedControl(labels: trendRangeOptions.map(trendRangeLabel))
-        range.selectedSegment = trendRangeOptions.firstIndex(of: trendRangeDays) ?? 2
+        range.selectedSegment = -1
+        if case .recent(let days) = trendPeriod {
+            range.selectedSegment = trendRangeOptions.firstIndex(of: days) ?? 2
+        }
         range.target = self
         range.action = #selector(trendRangeChanged(_:))
-        body.addArrangedSubview(range)
+        let years = NSPopUpButton()
+        let yearTitle = language.text(english: "Calendar year", german: "Kalenderjahr")
+        years.addItems(withTitles: [yearTitle, language.text(english: "All dates", german: "Gesamter Zeitraum")])
+        years.item(at: 0)?.isEnabled = false
+        years.autoenablesItems = false
+        for year in trendYears {
+            years.addItem(withTitle: String(year))
+            years.lastItem?.tag = year
+        }
+        switch trendPeriod {
+        case .all: years.selectItem(at: 1)
+        case .year(let year): years.selectItem(withTag: year)
+        case .recent: years.selectItem(at: 0)
+        }
+        years.setAccessibilityLabel(language.text(english: "Historical period", german: "Historischer Zeitraum"))
+        years.target = self
+        years.action = #selector(historicalTrendPeriodChanged(_:))
+        let periodControls = NSStackView(views: [range, years])
+        periodControls.spacing = 12
+        body.addArrangedSubview(periodControls)
         let selectedTypes = selectedDataTypes(for: .trends)
         guard let metric = selectedTrendMetric(from: selectedTypes) else {
             body.addArrangedSubview(emptySelectionState())
             return
         }
         let metricAccent = accent(for: accentKey(for: metric.identifier))
-        if let comparison = HealthPeriodComparison.make(values: metric.dailyValues, metric: metric, days: trendRangeDays) {
-            let comparisonView = PeriodComparisonView(comparison: comparison, metric: metric, days: trendRangeDays, accent: metricAccent, language: AppLanguage.current)
+        if case .recent(let days) = trendPeriod,
+           let comparison = HealthPeriodComparison.make(values: metric.dailyValues, metric: metric, days: days) {
+            let comparisonView = PeriodComparisonView(comparison: comparison, metric: metric, days: days, accent: metricAccent, language: AppLanguage.current)
             body.addArrangedSubview(comparisonView)
             comparisonView.widthAnchor.constraint(equalTo: body.widthAnchor).isActive = true
             comparisonView.heightAnchor.constraint(equalToConstant: 92).isActive = true
         }
         let card = GlassCardView(accent: metricAccent)
         let typePicker = NSPopUpButton()
-        typePicker.addItems(withTitles: selectedTypes.map(\.localizedDisplayName))
-        typePicker.selectItem(withTitle: metric.localizedDisplayName)
+        for type in selectedTypes {
+            let item = NSMenuItem(title: type.localizedDisplayName, action: nil, keyEquivalent: "")
+            item.representedObject = type.identifier
+            typePicker.menu?.addItem(item)
+            if type.identifier == metric.identifier { typePicker.select(item) }
+        }
         typePicker.target = self
         typePicker.action = #selector(trendTypeChanged(_:))
-        let name = NSTextField(labelWithString: "\(metric.localizedDisplayName) · \(trendRangeLabel(trendRangeDays))")
+        let periodLabel: String
+        switch trendPeriod {
+        case .recent(let days): periodLabel = trendRangeLabel(days)
+        case .year(let year): periodLabel = String(year)
+        case .all: periodLabel = language.text(english: "All dates", german: "Gesamter Zeitraum")
+        }
+        let name = NSTextField(labelWithString: "\(metric.localizedDisplayName) · \(periodLabel)")
         name.font = .systemFont(ofSize: 17, weight: .bold)
         name.textColor = .white
-        let points = trendPoints(for: metric)
-        let detail = NSTextField(labelWithString: selectedTrendPoint(from: points)?.detail(for: metric) ?? AppLanguage.current.text(english: "Click a point for its value", german: "Klicke auf einen Punkt für den Wert"))
+        let periodValues = trendPeriod.days(in: metric)
+        let points = HealthTrendPeriod.chartDays(periodValues, metric: metric).map {
+            HealthTrendPoint(date: $0.date, value: metric.displayValue(for: $0))
+        }
+        let detailText = points.isEmpty
+            ? language.text(english: "No dated values for this data type in the selected period", german: "Keine datierten Werte für diesen Datentyp im gewählten Zeitraum")
+            : language.text(english: "Click a point for its value", german: "Klicke auf einen Punkt für den Wert")
+        let detail = NSTextField(labelWithString: selectedTrendPoint(from: points)?.detail(for: metric) ?? detailText)
         detail.font = .systemFont(ofSize: 12, weight: .semibold)
         detail.textColor = .white
         let graph = TrendGraphView(points: points, tintColor: metricAccent, chartStyle: metric.preferredChartStyle, showsPoints: true, selectedDate: selectedTrendDate, showsDateLabels: true, valueFormatter: metric.formattedValue) { [weak self] point in
@@ -902,7 +965,7 @@ private final class HealthWorkspaceViewController: NSViewController {
         ])
         body.addArrangedSubview(card)
         card.widthAnchor.constraint(equalTo: body.widthAnchor).isActive = true
-        let highlights = TrendHighlightsView(metric: metric, points: points, days: trendRangeDays, language: AppLanguage.current)
+        let highlights = TrendHighlightsView(metric: metric, values: periodValues, days: numberOfTrendDays(in: periodValues), language: language)
         body.addArrangedSubview(highlights)
         highlights.widthAnchor.constraint(equalTo: body.widthAnchor).isActive = true
         highlights.heightAnchor.constraint(equalToConstant: 84).isActive = true
@@ -1013,7 +1076,20 @@ private final class HealthWorkspaceViewController: NSViewController {
         header.orientation = .horizontal
         header.spacing = 12
         header.alignment = .centerY
-        let heatmap = CalendarHeatmapView(values: metric.dailyValues, metric: metric, tintColor: accent, days: heatmapRangeDays)
+        let end: Date?
+        let days: Int
+        if case .year(let year) = trendPeriod,
+           let interval = HealthTrendPeriod.yearInterval(year),
+           let lastDayOfYear = Calendar.current.date(byAdding: .day, value: -1, to: interval.end) {
+            let fullYear = heatmapRangeDays == 365
+            end = fullYear ? lastDayOfYear : (metric.values(from: interval.start, until: interval.end).last?.date ?? lastDayOfYear)
+            let availableDays = end.map { Calendar.current.dateComponents([.day], from: interval.start, to: $0).day ?? 0 } ?? 0
+            days = min(heatmapRangeDays + (fullYear ? 1 : 0), availableDays + 1)
+        } else {
+            end = nil
+            days = heatmapRangeDays
+        }
+        let heatmap = CalendarHeatmapView(values: metric.dailyValues, metric: metric, tintColor: accent, days: days, endingOn: end)
         let stack = NSStackView(views: [header, heatmap])
         stack.orientation = .vertical
         stack.spacing = 12
@@ -1272,7 +1348,15 @@ private final class HealthWorkspaceViewController: NSViewController {
     }
 
     @objc private func trendRangeChanged(_ sender: NSSegmentedControl) {
-        trendRangeDays = trendRangeOptions[sender.selectedSegment]
+        guard trendRangeOptions.indices.contains(sender.selectedSegment) else { return }
+        trendPeriod = .recent(trendRangeOptions[sender.selectedSegment])
+        selectedTrendDate = nil
+        rebuildBody()
+    }
+
+    @objc private func historicalTrendPeriodChanged(_ sender: NSPopUpButton) {
+        guard sender.indexOfSelectedItem > 0 else { return }
+        trendPeriod = sender.indexOfSelectedItem == 1 ? .all : .year(sender.selectedTag())
         selectedTrendDate = nil
         rebuildBody()
     }
@@ -1290,7 +1374,7 @@ private final class HealthWorkspaceViewController: NSViewController {
     }
 
     @objc private func trendTypeChanged(_ sender: NSPopUpButton) {
-        selectedTrendTypeID = selectedDataTypes(for: .trends).first(where: { $0.localizedDisplayName == sender.titleOfSelectedItem })?.identifier
+        selectedTrendTypeID = sender.selectedItem?.representedObject as? String
         selectedTrendDate = nil
         rebuildBody()
     }
@@ -1348,7 +1432,6 @@ private final class HealthWorkspaceViewController: NSViewController {
             let button = NSButton(checkboxWithTitle: metric.localizedDisplayName, target: nil, action: nil)
             button.identifier = NSUserInterfaceItemIdentifier(metric.identifier)
             button.state = selectedIDs.contains(metric.identifier) ? .on : .off
-            button.contentTintColor = .white
             return button
         }
         let typeStack = NSStackView(views: typeButtons)
@@ -1436,10 +1519,10 @@ private final class HealthWorkspaceViewController: NSViewController {
 
     private func selectedTrendMetric(from metrics: [HealthDataTypeSummary]) -> HealthDataTypeSummary? {
         if let selectedTrendTypeID,
-           let metric = metrics.first(where: { $0.identifier == selectedTrendTypeID && !$0.dailyValues.isEmpty }) {
+           let metric = metrics.first(where: { $0.identifier == selectedTrendTypeID }) {
             return metric
         }
-        return metrics.first(where: { !$0.dailyValues.isEmpty })
+        return metrics.first(where: { !$0.dailyValues.isEmpty }) ?? metrics.first
     }
 
     private func selectedInsightMetric(from metrics: [HealthDataTypeSummary]) -> HealthDataTypeSummary? {
@@ -1447,12 +1530,17 @@ private final class HealthWorkspaceViewController: NSViewController {
         return metrics.first
     }
 
-    private func trendPoints(for metric: HealthDataTypeSummary) -> [HealthTrendPoint] {
-        guard let latest = metric.dailyValues.last?.date else { return [] }
-        let cutoff = Calendar.current.date(byAdding: .day, value: -trendRangeDays + 1, to: latest) ?? .distantPast
-        return metric.dailyValues
-            .filter { $0.date >= cutoff }
-            .map { HealthTrendPoint(date: $0.date, value: metric.displayValue(for: $0)) }
+    private func numberOfTrendDays(in values: ArraySlice<HealthDailyValue>) -> Int {
+        let calendar = Calendar.current
+        switch trendPeriod {
+        case .recent(let days): return days
+        case .year(let year):
+            guard let interval = HealthTrendPeriod.yearInterval(year) else { return 0 }
+            return calendar.dateComponents([.day], from: interval.start, to: interval.end).day ?? 0
+        case .all:
+            guard let first = values.first?.date, let last = values.last?.date else { return 0 }
+            return (calendar.dateComponents([.day], from: first, to: last).day ?? 0) + 1
+        }
     }
 
     private func selectedTrendPoint(from points: [HealthTrendPoint]) -> HealthTrendPoint? {
@@ -1718,7 +1806,6 @@ private final class HealthWorkspaceViewController: NSViewController {
             let button = NSButton(checkboxWithTitle: metric.localizedDisplayName, target: nil, action: nil)
             button.identifier = NSUserInterfaceItemIdentifier(metric.identifier)
             button.state = selectedTypeIDs.contains(metric.identifier) ? .on : .off
-            button.contentTintColor = .white
             return button
         }
         let typeStack = NSStackView(views: typeButtons)
@@ -1934,6 +2021,7 @@ private final class HealthWorkspaceViewController: NSViewController {
 
     private func deleteLocalHealthData() {
         importedSummary = nil
+        trendYears = []
         importTimestamp = nil
         selectedTypeIDs = []
         favoriteTypeIDs = []
@@ -2095,6 +2183,10 @@ private final class HealthWorkspaceViewController: NSViewController {
 
     private func applyImportedSummary(_ summary: ImportedHealthSummary, selectAll: Bool = false) {
         importedSummary = summary
+        trendYears = HealthTrendPeriod.availableYears(in: summary.dataTypes)
+        if case .year(let year) = trendPeriod, !trendYears.contains(year) {
+            trendPeriod = .recent(30)
+        }
         importTimestamp = Date()
         let savedIDs = Set(BuildEnvironment.defaults.stringArray(forKey: selectedTypeIDsPreferenceKey) ?? [])
         let validSavedIDs = Set(summary.dataTypes.map(\.identifier)).intersection(savedIDs)
@@ -2137,11 +2229,12 @@ private final class ImportProgressOverlayView: RoundedEffectView {
         self.language = language
         self.onCancel = onCancel
         super.init(cornerRadius: 20)
-        material = .hudWindow
+        let monochrome = AppTheme.current.isNativeMonochrome
+        material = monochrome ? .contentBackground : .hudWindow
         blendingMode = .withinWindow
         state = .active
         layer?.borderWidth = 1
-        layer?.borderColor = NSColor.white.withAlphaComponent(0.22).cgColor
+        layer?.borderColor = (monochrome ? NSColor.separatorColor : NSColor.white.withAlphaComponent(0.22)).cgColor
 
         spinner.style = .spinning
         spinner.controlSize = .regular
@@ -2153,16 +2246,16 @@ private final class ImportProgressOverlayView: RoundedEffectView {
         progressBar.controlSize = .regular
         progressBar.isHidden = true
         percentage.font = .monospacedDigitSystemFont(ofSize: 12, weight: .semibold)
-        percentage.textColor = NSColor.white.withAlphaComponent(0.82)
+        percentage.textColor = monochrome ? .labelColor : NSColor.white.withAlphaComponent(0.82)
         percentage.alignment = .center
         percentage.isHidden = true
         let title = NSTextField(labelWithString: language.text(english: "Reading Apple Health locally…", german: "Apple Health wird lokal gelesen …"))
         title.font = .systemFont(ofSize: 16, weight: .bold)
-        title.textColor = .white
+        title.textColor = monochrome ? .labelColor : .white
         title.alignment = .center
         let detail = NSTextField(wrappingLabelWithString: language.text(english: "The ZIP or Export.xml stays on this Mac. Nothing is uploaded.", german: "Die ZIP oder Export.xml bleibt auf diesem Mac. Es wird nichts hochgeladen."))
         detail.font = .systemFont(ofSize: 12, weight: .medium)
-        detail.textColor = NSColor.white.withAlphaComponent(0.72)
+        detail.textColor = monochrome ? .secondaryLabelColor : NSColor.white.withAlphaComponent(0.72)
         detail.alignment = .center
         detail.maximumNumberOfLines = 2
         detail.lineBreakMode = .byWordWrapping
@@ -2171,7 +2264,7 @@ private final class ImportProgressOverlayView: RoundedEffectView {
             german: "Der Import von Dateien über 500 MB kann lange dauern. Ab 1 GB kann der Import mehrere Minuten dauern."
         ))
         warning.font = .systemFont(ofSize: 11, weight: .semibold)
-        warning.textColor = NSColor.white.withAlphaComponent(0.62)
+        warning.textColor = monochrome ? .secondaryLabelColor : NSColor.white.withAlphaComponent(0.62)
         warning.alignment = .center
         warning.maximumNumberOfLines = 2
         warning.lineBreakMode = .byWordWrapping
@@ -2283,6 +2376,7 @@ private final class MetricSelectionPanel: GlassCardView, NSTableViewDataSource, 
         visibleMetrics = metrics.filter { metric in
             let matchesCategory = selectedCategory.map { HealthDataCategory.category(for: metric.identifier) == $0 } ?? true
             let matchesSearch = searchTerm.isEmpty || metric.localizedDisplayName.localizedCaseInsensitiveContains(searchTerm)
+                || metric.identifier.localizedCaseInsensitiveContains(searchTerm)
             return matchesCategory && matchesSearch
         }.sorted { lhs, rhs in
             let lhsCategory = HealthDataCategory.category(for: lhs.identifier)
@@ -2429,6 +2523,14 @@ private final class MetricSelectionPanel: GlassCardView, NSTableViewDataSource, 
         default: text = metric.valueText
         }
         let label = NSTextField(labelWithString: text)
+        if id == "dataType" { label.toolTip = metric.identifier }
+        if id != "dataType", id != "category", id != "samples", metric.unaggregatedMeasurements > 0 {
+            let count = metric.unaggregatedMeasurements
+            label.toolTip = AppLanguage.current.text(
+                english: "\(count) entries have a value or unit that could not be combined.",
+                german: "\(count) Einträge haben einen Wert oder eine Einheit, die sich nicht zusammenfassen lassen."
+            )
+        }
         let category = HealthDataCategory.category(for: metric.identifier)
         label.font = .systemFont(ofSize: 12, weight: id == "dataType" ? .semibold : (id == "category" ? .medium : .regular))
         if AppTheme.current.isNativeMonochrome {
@@ -3478,15 +3580,15 @@ private struct HealthTrendPoint {
     let value: Double
 
     func detail(for metric: HealthDataTypeSummary) -> String {
-        "\(date.formatted(date: .long, time: .omitted))  ·  \(metric.formattedValue(value))"
+        "\(date.formatted(date: .long, time: .omitted))  ·  \(metric.formattedValue(value, on: date))"
     }
 }
 
 private final class CalendarHeatmapView: NSView {
-    private let values: [HealthDailyValue]
     private let metric: HealthDataTypeSummary
     private let tintColor: NSColor
     private let days: Int
+    private let lastDay: Date?
     private var detailPopover: NSPopover?
 
     private struct DayCell {
@@ -3495,8 +3597,8 @@ private final class CalendarHeatmapView: NSView {
         let rect: NSRect
     }
 
-    init(values: [HealthDailyValue], metric: HealthDataTypeSummary, tintColor: NSColor, days: Int = 84) {
-        self.values = values
+    init(values: [HealthDailyValue], metric: HealthDataTypeSummary, tintColor: NSColor, days: Int = 84, endingOn: Date? = nil) {
+        self.lastDay = endingOn ?? values.last?.date
         self.metric = metric
         self.tintColor = tintColor
         self.days = days
@@ -3540,19 +3642,22 @@ private final class CalendarHeatmapView: NSView {
 
     private func dayCells() -> [DayCell] {
         let calendar = Calendar.current
-        guard let latest = values.map(\.date).max() else { return [] }
-        let latestDay = calendar.startOfDay(for: latest)
-        let valueByDay = Dictionary(uniqueKeysWithValues: values.map { (calendar.startOfDay(for: $0.date), metric.displayValue(for: $0)) })
+        guard let latestDay = lastDay,
+              let start = calendar.date(byAdding: .day, value: 1 - days, to: latestDay),
+              let end = calendar.date(byAdding: .day, value: 1, to: latestDay) else { return [] }
+        let valueByDay = Dictionary(uniqueKeysWithValues: metric.values(from: start, until: end).map {
+            ($0.date, metric.displayValue(for: $0))
+        })
         let weeks = max(1, Int(ceil(Double(days) / 7)))
-        let cellSize = min(days > 100 ? 8 : 13, floor((bounds.width - 26) / CGFloat(weeks)))
         let gap: CGFloat = 3
+        let cellSize = max(1, min(days > 100 ? 8 : 13, floor((bounds.width - 8 - CGFloat(weeks - 1) * gap) / CGFloat(weeks))))
         let gridHeight = CGFloat(7) * cellSize + CGFloat(6) * gap
         let startY = max(6, (bounds.height - gridHeight) / 2)
 
         return (0..<weeks).flatMap { week in
             (0..<7).compactMap { weekday in
                 let dayOffset = -((weeks - 1 - week) * 7 + (6 - weekday))
-                guard let date = calendar.date(byAdding: .day, value: dayOffset, to: latestDay) else { return nil }
+                guard dayOffset > -days, let date = calendar.date(byAdding: .day, value: dayOffset, to: latestDay) else { return nil }
                 let rect = NSRect(
                     x: 4 + CGFloat(week) * (cellSize + gap),
                     y: startY + CGFloat(weekday) * (cellSize + gap),
@@ -3566,19 +3671,19 @@ private final class CalendarHeatmapView: NSView {
 
     private func presentDetail(for cell: DayCell) {
         let language = AppLanguage.current
-        let text = cell.value.map { metric.formattedValue($0) }
+        let text = cell.value.map { metric.formattedValue($0, on: cell.date) }
             ?? language.text(english: "No local value", german: "Kein lokaler Wert")
         let label = NSTextField(wrappingLabelWithString: "\(cell.date.formatted(date: .long, time: .omitted))\n\(text)")
         label.font = .systemFont(ofSize: 11, weight: .medium)
         label.textColor = .labelColor
         label.alignment = .center
-        label.frame = NSRect(x: 8, y: 6, width: 130, height: 30)
+        label.preferredMaxLayoutWidth = 212
+        label.frame = NSRect(x: 8, y: 6, width: 212, height: 44)
 
-        let content = NSView(frame: NSRect(x: 0, y: 0, width: 146, height: 42))
-        content.wantsLayer = true
-        content.layer?.backgroundColor = NSColor(calibratedWhite: 0.10, alpha: 0.72).cgColor
+        let content = NSView(frame: NSRect(x: 0, y: 0, width: 228, height: 56))
         content.addSubview(label)
         let popover = NSPopover()
+        popover.appearance = effectiveAppearance
         popover.behavior = .transient
         popover.contentSize = content.bounds.size
         popover.contentViewController = NSViewController()
@@ -3633,22 +3738,18 @@ private final class DataQualityView: GlassCardView {
 }
 
 private final class TrendHighlightsView: GlassCardView {
-    init(metric: HealthDataTypeSummary, points: [HealthTrendPoint], days: Int, language: AppLanguage) {
+    init(metric: HealthDataTypeSummary, values: ArraySlice<HealthDailyValue>, days: Int, language: AppLanguage) {
         super.init(accent: .systemCyan)
         let title = NSTextField(labelWithString: language.text(english: "Local trend highlights", german: "Lokale Trend-Hinweise"))
         title.font = .systemFont(ofSize: 12, weight: .bold)
         title.textColor = .white
-        let maximum = points.max(by: { $0.value < $1.value })
-        let latest = points.map(\.date).max()
-        let recordedDays = Set(points.map { Calendar.current.startOfDay(for: $0.date) }).count
-        let first = maximum.map { point in
-            language.text(english: "Highest local value: \(metric.formattedValue(point.value)) on \(point.date.formatted(date: .abbreviated, time: .omitted)).", german: "Höchster lokaler Wert: \(metric.formattedValue(point.value)) am \(point.date.formatted(date: .abbreviated, time: .omitted)).")
+        let maximum = values.max { metric.displayValue(for: $0) < metric.displayValue(for: $1) }
+        let first = maximum.map { day in
+            let value = metric.formattedValue(metric.displayValue(for: day))
+            let date = day.date.formatted(date: .abbreviated, time: .omitted)
+            return language.text(english: "Highest local value: \(value) on \(date).", german: "Höchster lokaler Wert: \(value) am \(date).")
         } ?? language.text(english: "No local value is available in this period.", german: "In diesem Zeitraum liegt kein lokaler Wert vor.")
-        let relevantDays: Int
-        if let latest, let start = Calendar.current.date(byAdding: .day, value: -(days - 1), to: latest) {
-            relevantDays = Calendar.current.dateComponents([.day], from: start, to: latest).day.map { $0 + 1 } ?? days
-        } else { relevantDays = days }
-        let second = language.text(english: "Data exists on \(recordedDays) of \(relevantDays) local days.", german: "Daten liegen an \(recordedDays) von \(relevantDays) lokalen Tagen vor.")
+        let second = language.text(english: "Data exists on \(values.count) of \(days) local days.", german: "Daten liegen an \(values.count) von \(days) lokalen Tagen vor.")
         let detail = NSTextField(wrappingLabelWithString: "\(first)\n\(second)")
         detail.font = .systemFont(ofSize: 11, weight: .medium)
         detail.textColor = NSColor.white.withAlphaComponent(0.78)
@@ -3664,7 +3765,7 @@ private final class PeriodComparisonView: GlassCardView {
     init(comparison: HealthPeriodComparison, metric: HealthDataTypeSummary, days: Int, accent: NSColor, language: AppLanguage) {
         super.init(accent: accent)
         let title = NSTextField(labelWithString: language.text(english: "Local period comparison", german: "Lokaler Zeitraumvergleich"))
-        title.font = .systemFont(ofSize: 12, weight: .bold); title.textColor = .white
+        title.font = .systemFont(ofSize: 12, weight: .bold); title.textColor = AppTheme.current.isNativeMonochrome ? .labelColor : .white
         let current = comparisonValue(title: language.text(english: "Current", german: "Aktuell"), value: metric.formattedValue(comparison.current))
         let previous = comparisonValue(title: language.text(english: "Previous", german: "Vorher"), value: metric.formattedValue(comparison.previous))
         let sign = comparison.difference >= 0 ? "+" : ""
@@ -3677,8 +3778,8 @@ private final class PeriodComparisonView: GlassCardView {
         toolTip = language.text(english: "Comparison of two adjacent local \(days)-day periods.", german: "Vergleich zweier direkt aufeinander folgender lokaler \(days)-Tage-Zeiträume.")
     }
     private func comparisonValue(title: String, value: String) -> NSView {
-        let titleLabel = NSTextField(labelWithString: title); titleLabel.font = .systemFont(ofSize: 10, weight: .medium); titleLabel.textColor = NSColor.white.withAlphaComponent(0.65)
-        let valueLabel = NSTextField(labelWithString: value); valueLabel.font = .systemFont(ofSize: 15, weight: .bold); valueLabel.textColor = .white
+        let titleLabel = NSTextField(labelWithString: title); titleLabel.font = .systemFont(ofSize: 10, weight: .medium); titleLabel.textColor = AppTheme.current.isNativeMonochrome ? .secondaryLabelColor : NSColor.white.withAlphaComponent(0.65)
+        let valueLabel = NSTextField(labelWithString: value); valueLabel.font = .systemFont(ofSize: 15, weight: .bold); valueLabel.textColor = AppTheme.current.isNativeMonochrome ? .labelColor : .white
         let stack = NSStackView(views: [titleLabel, valueLabel]); stack.orientation = .vertical; stack.spacing = 2; return stack
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -3907,8 +4008,8 @@ private final class MetricFocusViewController: NSViewController {
         let graphCard = focusGraphCard(graph)
         let heatmap = CalendarHeatmapView(values: metric.dailyValues, metric: metric, tintColor: accent, days: 365)
         let comparison = HealthPeriodComparison.make(values: metric.dailyValues, metric: metric, days: 30).map { PeriodComparisonView(comparison: $0, metric: metric, days: 30, accent: accent, language: language) }
-        let openTrend = NSButton(title: language.text(english: "Open Trends", german: "Verläufe öffnen"), target: self, action: #selector(openTrends)); openTrend.bezelStyle = .rounded; openTrend.contentTintColor = .white
-        let close = NSButton(title: language.text(english: "Exit full screen", german: "Vollbild beenden"), target: self, action: #selector(closeFocus)); close.bezelStyle = .rounded; close.contentTintColor = .white
+        let openTrend = NSButton(title: language.text(english: "Open Trends", german: "Verläufe öffnen"), target: self, action: #selector(openTrends)); openTrend.bezelStyle = .rounded; openTrend.contentTintColor = AppTheme.current.controlTint
+        let close = NSButton(title: language.text(english: "Exit full screen", german: "Vollbild beenden"), target: self, action: #selector(closeFocus)); close.bezelStyle = .rounded; close.contentTintColor = AppTheme.current.controlTint
         let buttons = NSStackView(views: [openTrend, close]); buttons.spacing = 10
         let headerLabels = NSStackView(views: [eyebrow, title, latest, note]); headerLabels.orientation = .vertical; headerLabels.alignment = .centerX; headerLabels.spacing = 7
         let header = NSStackView(views: [headerLabels, orbit]); header.orientation = .horizontal; header.spacing = 24; header.alignment = .centerY
@@ -4046,7 +4147,7 @@ private final class LocalHealthReportView: NSView {
             NSBezierPath(roundedRect: NSRect(x: 38, y: y - 7, width: 519, height: 34), xRadius: 8, yRadius: 8).fill()
             metric.localizedDisplayName.draw(at: NSPoint(x: 52, y: y), withAttributes: lineAttributes)
             let values = configuration.days > 0 ? metric.values(inLast: configuration.days) : metric.dailyValues
-            let latest = values.last.map { metric.formattedValue(metric.displayValue(for: $0)) } ?? "—"
+            let latest = values.last.map { metric.formattedValue(for: $0) } ?? "—"
             let latestDate = values.last?.date.formatted(date: .abbreviated, time: .omitted) ?? "—"
             latest.draw(at: NSPoint(x: 370, y: y), withAttributes: lineAttributes)
             latestDate.draw(at: NSPoint(x: 52, y: y + 18), withAttributes: detailAttributes)
@@ -4132,7 +4233,7 @@ private final class TrendGraphView: NSView {
         let secondaryText = isNativeMonochrome ? NSColor.secondaryLabelColor : NSColor.white.withAlphaComponent(0.68)
         let bottomInset: CGFloat = showsDateLabels ? 32 : 12
         let inset = NSRect(x: 8, y: 12, width: max(0, bounds.width - 16), height: max(0, bounds.height - 12 - bottomInset))
-        guard points.count > 1,
+        guard !points.isEmpty,
               let minimum = points.map(\.value).min(), let maximum = points.map(\.value).max() else {
             let label = AppLanguage.current.text(english: "No values in this period", german: "Keine Werte in diesem Zeitraum")
             let attributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .medium), .foregroundColor: secondaryText]
@@ -4146,7 +4247,7 @@ private final class TrendGraphView: NSView {
         var locations = [NSPoint]()
         for (index, trendPoint) in points.prefix(visibleCount).enumerated() {
             let normalized = (trendPoint.value - minimum) / span
-            let location = NSPoint(x: inset.minX + inset.width * CGFloat(index) / CGFloat(points.count - 1), y: inset.maxY - inset.height * CGFloat(normalized))
+            let location = NSPoint(x: points.count == 1 ? inset.midX : inset.minX + inset.width * CGFloat(index) / CGFloat(points.count - 1), y: inset.maxY - inset.height * CGFloat(normalized))
             index == 0 ? line.move(to: location) : line.line(to: location)
             locations.append(location)
             hitTargets.append((location, trendPoint))
@@ -4176,8 +4277,8 @@ private final class TrendGraphView: NSView {
             let middle = points[points.count / 2].date
             let formatter = DateFormatter()
             formatter.locale = Locale(identifier: AppLanguage.current == .german ? "de_DE" : "en_US")
-            formatter.setLocalizedDateFormatFromTemplate("dMMM")
-            let labels = [(first, inset.minX), (middle, inset.midX), (last, inset.maxX)]
+            formatter.setLocalizedDateFormatFromTemplate(Calendar.current.isDate(first, equalTo: last, toGranularity: .year) ? "dMMM" : "dMMMy")
+            let labels = points.count == 1 ? [(first, inset.midX)] : [(first, inset.minX), (middle, inset.midX), (last, inset.maxX)]
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: NSFont.systemFont(ofSize: 10, weight: .medium),
                 .foregroundColor: secondaryText
@@ -4189,7 +4290,7 @@ private final class TrendGraphView: NSView {
             }
         }
         if let selectedDate,
-           let selected = hitTargets.first(where: { Calendar.current.isDate($0.point.date, inSameDayAs: selectedDate) }) {
+           let selected = hitTargets.first(where: { $0.point.date == selectedDate }) {
             let pulse = 14 + sin(selectedPulsePhase) * 2.4
             chartTint.withAlphaComponent(0.20 + (sin(selectedPulsePhase) + 1) * 0.03).setFill()
             NSBezierPath(ovalIn: NSRect(x: selected.location.x - pulse, y: selected.location.y - pulse, width: pulse * 2, height: pulse * 2)).fill()
@@ -4209,7 +4310,7 @@ private final class TrendGraphView: NSView {
             date.draw(at: NSPoint(x: bubble.minX + 10, y: bubble.minY + 34), withAttributes: [.font: NSFont.systemFont(ofSize: 10, weight: .medium), .foregroundColor: secondaryText])
             value.draw(at: NSPoint(x: bubble.minX + 10, y: bubble.minY + 13), withAttributes: [.font: NSFont.systemFont(ofSize: 14, weight: .bold), .foregroundColor: primaryText])
             let allValues = points.map(\.value)
-            if let index = points.firstIndex(where: { Calendar.current.isDate($0.date, inSameDayAs: hoveredTarget.point.date) }) {
+            if let index = points.firstIndex(where: { $0.date == hoveredTarget.point.date }) {
                 let localValues = Array(allValues[max(0, index - 2)...min(allValues.count - 1, index + 2)])
                 if localValues.count > 1, let low = localValues.min(), let high = localValues.max() {
                     let spark = NSBezierPath(); spark.lineWidth = 1.5
