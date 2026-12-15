@@ -63,6 +63,8 @@ Die lokalen Refs `beta` und `main` entsprechen jeweils `origin/beta` und `origin
 
 ## Build, Test und Veröffentlichung
 
+- Für öffentliche Betas und Finals erzeugt das Paketierungsskript eine gemeinsame `SHA256SUMS.txt` für DMG und ZIP. Die Release-Skripte laden nur diese Prüfsummendatei hoch.
+
 ```zsh
 swift test
 Scripts/build-development.sh

@@ -266,8 +266,7 @@ backup_directory="$(backup_directory_for_version "$version")"
 artifact_base="HealthAtlas-$version-macos"
 zip_file="$backup_directory/$artifact_base.zip"
 dmg_file="$backup_directory/$artifact_base.dmg"
-zip_checksum_file="$zip_file.sha256"
-dmg_checksum_file="$dmg_file.sha256"
+checksum_manifest="$backup_directory/SHA256SUMS.txt"
 release_notes_file="$backup_directory/HealthAtlas-$version-release-notes.md"
 
 git switch "$source_branch"
@@ -291,16 +290,16 @@ release_changes="$(categorized_release_changes "$release_change_base" "$release_
 }
 
 HEALTHATLAS_VERSION="$version" HEALTHATLAS_ALLOW_RELEASE_PACKAGE=YES Scripts/build-release-package.sh final
-require_release_artifacts "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file"
+require_release_artifacts "$zip_file" "$dmg_file" "$checksum_manifest"
 
 write_release_notes "$release_notes_file" "$previous_final_tag" "$release_changes"
 HEALTHATLAS_ALLOW_PUSH=YES git push --set-upstream origin main
 release_tag="v$version"
 if gh release view "$release_tag" >/dev/null 2>&1; then
-    gh release upload "$release_tag" "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file" --clobber
+    gh release upload "$release_tag" "$zip_file" "$dmg_file" "$checksum_manifest" --clobber
     gh release edit "$release_tag" --title "$release_label $version" --notes-file "$release_notes_file"
 else
-    create_github_release "$version" "$release_label" "$(git rev-parse HEAD)" "$release_notes_file" "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file"
+    create_github_release "$version" "$release_label" "$(git rev-parse HEAD)" "$release_notes_file" "$zip_file" "$dmg_file" "$checksum_manifest"
 fi
 sync_release_tag "$release_tag" "$(git rev-parse HEAD)"
 
