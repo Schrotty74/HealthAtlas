@@ -82,8 +82,7 @@ app_source="$derived_data/Build/$configuration/HealthAtlas.app"
 app_bundle="$release_directory/$app_bundle_name"
 zip_file="$backup_directory/$artifact_base_name.zip"
 dmg_file="$backup_directory/$artifact_base_name.dmg"
-zip_checksum_file="$zip_file.sha256"
-dmg_checksum_file="$dmg_file.sha256"
+checksum_manifest="$backup_directory/SHA256SUMS.txt"
 
 bash Scripts/prepare-build-layout.sh
 Scripts/privacy-check.sh
@@ -91,7 +90,7 @@ HEALTHATLAS_BUILD_NUMBER="$build_number" bash Scripts/build-channel.sh "$channel
 
 [[ -d "$app_source" ]] || { echo "Build abgebrochen: App-Bundle fehlt: $app_source" >&2; exit 1; }
 
-rm -rf "$release_directory" "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file"
+rm -rf "$release_directory" "$zip_file" "$dmg_file" "$checksum_manifest"
 mkdir -p "$release_directory" "$backup_directory"
 ditto "$app_source" "$app_bundle"
 
@@ -132,13 +131,12 @@ fi
 
 (
     cd "$backup_directory"
-    shasum -a 256 "$(basename "$zip_file")" > "$(basename "$zip_checksum_file")"
-    shasum -a 256 "$(basename "$dmg_file")" > "$(basename "$dmg_checksum_file")"
+    shasum -a 256 "$(basename "$dmg_file")" "$(basename "$zip_file")" > "$(basename "$checksum_manifest")"
+    shasum -a 256 -c "$(basename "$checksum_manifest")"
 )
 
 echo "$app_display_name-Paket erstellt:"
 echo "  $app_bundle"
 echo "  $dmg_file"
-echo "  $dmg_checksum_file"
 echo "  $zip_file"
-echo "  $zip_checksum_file"
+echo "  $checksum_manifest"

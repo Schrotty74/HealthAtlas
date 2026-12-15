@@ -266,12 +266,11 @@ artifact_base="$(artifact_base_name "$version")"
 backup_directory="$(backup_directory_for_version "$version")"
 zip_file="$backup_directory/$artifact_base.zip"
 dmg_file="$backup_directory/$artifact_base.dmg"
-zip_checksum_file="$zip_file.sha256"
-dmg_checksum_file="$dmg_file.sha256"
+checksum_manifest="$backup_directory/SHA256SUMS.txt"
 release_notes_file="$backup_directory/HealthAtlas-$release_label-$version-release-notes.md"
 
 HEALTHATLAS_VERSION="$version" HEALTHATLAS_ALLOW_RELEASE_PACKAGE=YES Scripts/build-release-package.sh beta
-require_release_artifacts "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file"
+require_release_artifacts "$zip_file" "$dmg_file" "$checksum_manifest"
 Scripts/privacy-check.sh
 
 tree="$(worktree_tree)"
@@ -290,10 +289,10 @@ git push --set-upstream origin refs/heads/beta:refs/heads/beta
 
 write_release_notes "$release_notes_file" "$previous_beta_tag" "$release_changes" "$release_label"
 if gh release view "$release_tag" >/dev/null 2>&1; then
-    gh release upload "$release_tag" "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file" --clobber
+    gh release upload "$release_tag" "$zip_file" "$dmg_file" "$checksum_manifest" --clobber
     gh release edit "$release_tag" --prerelease --title "$release_label $version" --notes-file "$release_notes_file"
 else
-    create_github_release "$version" "$beta_commit" "$release_notes_file" "$release_label" "$zip_file" "$dmg_file" "$zip_checksum_file" "$dmg_checksum_file"
+    create_github_release "$version" "$beta_commit" "$release_notes_file" "$release_label" "$zip_file" "$dmg_file" "$checksum_manifest"
 fi
 sync_release_tag "$release_tag" "$beta_commit"
 commit_dev_snapshot "$version" "$release_label" "$beta_commit"
