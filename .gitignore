@@ -36,3 +36,11 @@ tmp/pdfs/*
 tmp/pdf-layout-check*/
 Secrets.xcconfig
 Local.xcconfig
+
+# Secrets & certificates
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.p8
