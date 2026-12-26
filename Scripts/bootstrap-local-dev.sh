@@ -13,24 +13,20 @@ require_clean_worktree() {
     fi
 }
 
-release_version_from_context() {
+release_version_from_tags() {
     local ref="$1" branch="$2" pattern version
     case "$branch" in
-        beta)
-            pattern='^\| `beta` \| öffentliche Vorabversion auf GitHub \| enthält die veröffentlichte Vorabversion `(Beta|Bugfix) ([1-9][0-9]*\.[0-9]+\.[0-9]+)` \|$'
-            ;;
-        main)
-            pattern='^\| `main` \| Final-Linie auf GitHub \| enthält die ausdrücklich freigegebene Final-Version `(Final|Bugfix) ([1-9][0-9]*\.[0-9]+\.[0-9]+)` \|$'
-            ;;
+        beta) pattern='^v[1-9][0-9]*\.[0-9]+\.[0-9]+-beta$' ;;
+        main) pattern='^v[1-9][0-9]*\.[0-9]+\.[0-9]+$' ;;
         *)
             echo "Abbruch: Unbekannter Release-Branch: $branch" >&2
             exit 1
             ;;
     esac
 
-    version="$(git show "${ref}:PROJECT_CONTEXT.md" | sed -n -E "s#${pattern}#\\2#p")"
+    version="$(git tag --merged "$ref" --list 'v*' --sort=-version:refname | grep -E "$pattern" | sed -n -E '1s/^v([0-9.]+)(-beta)?$/\1/p' || true)"
     [[ "$version" =~ ^[1-9][0-9]*\.[0-9]+\.[0-9]+$ ]] || {
-        echo "Abbruch: Die Release-Version in $ref:PROJECT_CONTEXT.md konnte nicht sicher gelesen werden." >&2
+        echo "Abbruch: Für $branch wurde kein Release-Tag gefunden." >&2
         exit 1
     }
     echo "$version"
@@ -54,7 +50,7 @@ version_is_newer() {
 
 select_release_source() {
     local beta_version main_version
-    git fetch --quiet origin beta main
+    git fetch --quiet --tags origin beta main
     git show-ref --verify --quiet refs/remotes/origin/beta || {
         echo "Abbruch: origin/beta wurde nicht gefunden." >&2
         exit 1
@@ -64,8 +60,8 @@ select_release_source() {
         exit 1
     }
 
-    beta_version="$(release_version_from_context refs/remotes/origin/beta beta)"
-    main_version="$(release_version_from_context refs/remotes/origin/main main)"
+    beta_version="$(release_version_from_tags refs/remotes/origin/beta beta)"
+    main_version="$(release_version_from_tags refs/remotes/origin/main main)"
     if version_is_newer "$beta_version" "$main_version"; then
         selected_branch="beta"
         selected_version="$beta_version"

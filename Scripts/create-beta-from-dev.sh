@@ -109,7 +109,7 @@ sync_beta_project_context() {
     local beta_context_pattern='^\| `beta` \| öffentliche Vorabversion auf GitHub \| enthält die veröffentlichte Vorabversion `(Beta|Bugfix) [^`]+` \|$'
 
     [[ -f "$context_file" ]] || {
-        echo "Abbruch: $context_file fehlt." >&2
+        echo "Abbruch: $context_file fehlt. Bitte aus Schrotty74/projekt-notizen holen (HealthAtlas/Beta/)." >&2
         exit 1
     }
     grep -Eq "$beta_context_pattern" "$context_file" || {

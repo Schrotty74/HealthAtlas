@@ -44,3 +44,9 @@ Local.xcconfig
 *.pem
 *.p12
 *.p8
+
+# Interne Notizen, nicht veröffentlichen
+/AGENTS.md
+/CHAT_TEMPLATE.md
+/NEXT_STEPS.md
+/PROJECT_CONTEXT.md
