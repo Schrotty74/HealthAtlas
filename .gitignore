@@ -36,3 +36,9 @@ tmp/pdfs/*
 tmp/pdf-layout-check*/
 Secrets.xcconfig
 Local.xcconfig
+
+# Interne Notizen, nicht veröffentlichen
+/AGENTS.md
+/CHAT_TEMPLATE.md
+/NEXT_STEPS.md
+/PROJECT_CONTEXT.md

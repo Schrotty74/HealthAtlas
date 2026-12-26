@@ -100,7 +100,6 @@ final_tree_from_beta() {
     temporary_index="$(mktemp "${TMPDIR:-/tmp}/healthatlas-final-index.XXXXXX")"
     rm -f "$temporary_index"
     GIT_INDEX_FILE="$temporary_index" git read-tree beta^{tree}
-    git diff --binary beta -- PROJECT_CONTEXT.md NEXT_STEPS.md | GIT_INDEX_FILE="$temporary_index" git apply --cached
     tree="$(GIT_INDEX_FILE="$temporary_index" git write-tree)"
     rm -f "$temporary_index"
     echo "$tree"
@@ -118,7 +117,6 @@ final_tree_from_dev() {
     rm -f "$temporary_index"
     GIT_INDEX_FILE="$temporary_index" git read-tree "$main_ref^{tree}"
     git diff --binary --diff-filter=AM "$main_ref" dev | GIT_INDEX_FILE="$temporary_index" git apply --cached
-    git diff --binary dev -- PROJECT_CONTEXT.md NEXT_STEPS.md | GIT_INDEX_FILE="$temporary_index" git apply --cached
     tree="$(GIT_INDEX_FILE="$temporary_index" git write-tree)"
     rm -f "$temporary_index"
     echo "$tree"
@@ -211,7 +209,7 @@ sync_final_release_context() {
     local expected_main_line="| \`main\` | Final-Linie auf GitHub | enthält die ausdrücklich freigegebene Final-Version \`${release_label} ${version}\` |"
 
     [[ -f "$context_file" && -f "$next_steps_file" ]] || {
-        echo "Abbruch: PROJECT_CONTEXT.md oder NEXT_STEPS.md fehlt." >&2
+        echo "Abbruch: PROJECT_CONTEXT.md oder NEXT_STEPS.md fehlt. Bitte aus Schrotty74/projekt-notizen holen (HealthAtlas/)." >&2
         exit 1
     }
     grep -Eq "$final_intro_pattern" "$context_file" || {
