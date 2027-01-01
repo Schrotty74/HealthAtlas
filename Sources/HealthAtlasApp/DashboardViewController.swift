@@ -287,7 +287,7 @@ private struct SidebarLiquidGlassView: View {
                 SidebarLinkButton(
                     backgroundColor: Color(red: 0.35, green: 0.40, blue: 0.95),
                     foregroundColor: .white,
-                    destination: "https://schrotty74.github.io/Portfolio/",
+                    destination: "https://schrotty74.github.io/apps/healthatlas/",
                     label: AppLanguage.current.text(english: "Schrotty74 homepage", german: "Homepage von Schrotty74")
                 ) {
                     Image(systemName: "house.fill")
